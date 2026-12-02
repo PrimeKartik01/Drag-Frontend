@@ -116,8 +116,8 @@ function Home() {
 
       <div className=" py-7 bg-[#FFFDF9]">
         {/* Featured Projects Section */}
-        <section>
-          <p className="text-xs md:text-sm font-semibold uppercase tracking-widest text-gold flex items-center gap-2">
+        <section className="px-5 md:px-10">
+          <p className="text-xs md:text-sm font-semibold uppercase tracking-widest text-gold flex items-center gap-2 mb-2">
             Properties
             <span>
               <svg
@@ -139,21 +139,21 @@ function Home() {
             </span>
           </p>
 
-          <div className="max-md:flex max-md:justify-between items-center md:flex-col">
+          <div className="flex md:justify-between  flex-col w-full">
             <h2 className="text-[1.2rem] md:text-4xl font-bold">
               Our <span className="text-gold">Featured</span> Projects
             </h2>
 
             <div className="flex justify-between items-center">
-              <p className="mt-2 text-sm text-slate-500 hidden md:block">
+              <p className="mt-2 text-sm text-slate-800 hidden md:block">
                 Explore our latest residential and commercial projects.
               </p>
 
               <Link
                 to="/projects"
-                className="text-xs md:text-md text-white font-semibold bg-gold hover:bg-[#9a7229] cursor-pointer rounded-lg px-2 py-1.5 flex justify-center items-center gap-2 group transition-all duration-300 md:mt-0"
+                className="text-xs md:text-md text-white font-semibold bg-gold hover:bg-[#9a7229] cursor-pointer rounded-full px-4 py-1 md:py-2 mt-1 flex justify-center items-center gap-2 group transition-all duration-300 md:mt-0"
               >
-                View All
+                View All Properties
                 <ArrowRight
                   size={14}
                   className="transition-transform duration-300 group-hover:translate-x-1"

@@ -235,6 +235,7 @@ export default function EnquiryModal({
     setFormData((previous) => ({
       ...previous,
       project: value,
+      city: selectedProject?.city?.name ?? previous.city,
       budget: getBudgetForPrice(
         selectedProject?.min_price ??
           (value === projectName ? projectMinPrice : null),

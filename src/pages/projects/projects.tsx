@@ -8,6 +8,7 @@ import { ProjectCard } from "@/features/projects/components/project-card";
 import Header from "../../components/header";
 import ProjectsFilterSidebar from "@/features/projects/components/projects-filter-sidebar";
 import { useSearchParams } from "react-router-dom";
+import { Spinner } from "../../../@/index";
 
 function Projects() {
   const [searchParams] = useSearchParams();
@@ -77,7 +78,7 @@ function Projects() {
     selectedHighlights,
   ]);
 
-  const projectsPerPage = 3;
+  const projectsPerPage = 8;
 
   useEffect(() => {
     getProjects()
@@ -205,13 +206,23 @@ function Projects() {
 
           {/* Loading */}
           {loading ? (
-            <div className="grid flex-1 grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-              {Array.from({ length: 9 }).map((_, index) => (
-                <div
-                  key={index}
-                  className="h-80 animate-pulse rounded-xl bg-gray-200"
-                />
-              ))}
+            <div className="flex-1">
+              <div
+                className="mb-4 flex items-center justify-center gap-2 text-sm text-slate-600"
+                role="status"
+                aria-live="polite"
+              >
+                <Spinner className="size-5 text-gold" />
+                Loading projects...
+              </div>
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                {Array.from({ length: 9 }).map((_, index) => (
+                  <div
+                    key={index}
+                    className="h-80 animate-pulse rounded-xl bg-gray-200"
+                  />
+                ))}
+              </div>
             </div>
           ) : currentProjects.length > 0 ? (
             <>

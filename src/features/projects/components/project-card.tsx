@@ -45,7 +45,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
           />
 
           <div className="flex justify-between w-full absolute top-3 px-3">
-            <p className=" text-black text-white rounded-lg px-3 py-1 text-sm font-medium bg-gold ">
+            <p className=" text-black text-white rounded-lg px-3 py-1 text-sm font-medium bg-transparent backdrop-blur-lg border border-0.5 border-gray-300 ">
               {project.property_category?.name}
             </p>
             <button

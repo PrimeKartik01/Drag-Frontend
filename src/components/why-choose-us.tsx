@@ -7,18 +7,18 @@ const stats = [
 
 export function WhyChooseUs() {
   return (
-    <section className="relative isolate overflow-hidden bg-gradient-to-br from-[#FFFDF9] via-[#FFFDF9] to-[#FFFDF9] py-10 md:py-20">
+    <section className="relative isolate overflow-hidden bg-gradient-to-br from-[#FFFDF9] via-[#FFFDF9] to-[#FFFDF9 px-5 md:px-10 py-10">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 size-[300px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-amber-200/20 blur-3xl md:size-[600px]"
+        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 size-[300px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-amber-200/20 blur-3xl"
       />
 
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+      <div className="mx-auto max-w-[1440px]">
         <div>
           <span className="text-xs font-semibold uppercase tracking-[4px] text-[#B68D37] md:text-sm">
             Why Choose Us
           </span>
-          <h2 className="mt-3 text-[1.6rem] font-bold leading-[1.18] text-[#111827] md:mt-5 lg:text-5xl">
+          <h2 className="mt-3 text-[1.6rem] font-bold leading-[1.18] text-[#111827] md:mt-5 md:text-4xl">
             More Than <span className="text-[#B68D37]">Property.</span>
             <br />
             Built on Trust.

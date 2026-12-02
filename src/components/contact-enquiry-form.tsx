@@ -75,6 +75,7 @@ export default function ContactEnquiryForm() {
     setFormData((previous) => ({
       ...previous,
       project: event.target.value,
+      city: project?.city?.name ?? previous.city,
       budget: project ? getBudgetForPrice(project.min_price) : "",
     }));
     setError("");
@@ -112,6 +113,15 @@ export default function ContactEnquiryForm() {
     }
   };
 
+  const cityOptions = [
+    ...new Set([
+      ...consultation.cities,
+      ...projects
+        .map((project) => project.city?.name)
+        .filter((city): city is string => Boolean(city)),
+    ]),
+  ];
+
   return (
     <section className="bg-[#FFFDF9]">
       <div className="relative mx-auto w-full max-w-[1700px] overflow-hidden bg-[#FFFDF9] md:min-h-[650px]">
@@ -120,16 +130,16 @@ export default function ContactEnquiryForm() {
           className="absolute inset-0 hidden bg-cover bg-center md:block"
           style={{ backgroundImage: `url("${consultation.backgroundImage}")` }}
         />
-        <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col px-7 py-8 md:min-h-[650px] md:px-10 md:py-10  lg:py-16">
-          <div className="max-w-xl space-y-5">
-            <div className="flex items-center gap-3">
+        <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col px-5 py-7 md:min-h-[650px]">
+          <div className="max-w-xl">
+            <div className="flex items-center gap-3 mb-3">
               <span className="h-[2px] w-8 bg-[#C59B27]" />
-              <p className="text-xs font-bold uppercase tracking-[3px] text-[#C59B27] sm:text-sm">
+              <p className="text-xs font-semibold uppercase tracking-[3px] text-[#C59B27] sm:text-sm">
                 {consultation.eyebrow}
               </p>
             </div>
 
-            <h2 className="text-[1.6rem] font-bold leading-[1.18] text-[#111827] md:text-5xl">
+            <h2 className="text-[1.6rem] font-bold leading-[1.18] text-[#111827] md:text-4xl mb-3">
               {consultation.titleBeforeHighlight}
               <br className="hidden sm:inline" />
               <span className="text-[#B68D37]">
@@ -245,7 +255,7 @@ export default function ContactEnquiryForm() {
                   required
                 >
                   <option value="">Select City</option>
-                  {consultation.cities.map((city) => (
+                  {cityOptions.map((city) => (
                     <option key={city} value={city}>
                       {city}
                     </option>

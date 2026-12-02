@@ -38,7 +38,7 @@ export function TrendingHighlights({ projects }: TrendingHighlightsProps) {
         }
       });
     });
-
+    
     return [...highlightsBySlug.values()];
   }, [projects]);
   const shouldLoop = highlights.length > 1;
@@ -47,15 +47,15 @@ export function TrendingHighlights({ projects }: TrendingHighlightsProps) {
     "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1000";
 
   return (
-    <div className="px-2 md:px-6 py-7 bg-[#FFFDF9]">
-      <section className="overflow-hidden grid grid-cols-1  gap-4 mt-8">
+    <div className="px-5 md:px-10 py-7 bg-[#FFFDF9]">
+      <section className="overflow-hidden grid grid-cols-1 gap-4">
         {/* Heading */}
         <div className="flex flex-col md:flex-row md:justify-between w-full">
           <h2 className="text-[1.2rem] md:text-4xl font-bold">
             Discover <span className="text-gold">Curated</span> Collections
           </h2>
 
-          <p className="md:mt-3 text-sm leading-6 text-gray-500 ">
+          <p className="md:mt-3 text-sm leading-6 text-slate-900">
             Explore the most sought-after neighborhoods
           </p>
         </div>
