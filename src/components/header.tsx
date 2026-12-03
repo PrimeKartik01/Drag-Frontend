@@ -31,31 +31,33 @@ function Header() {
   const navLinks = [
     { label: "Home", href: "/" },
     { label: "Projects", href: "/projects" },
-    { label: "About", href: "#about" },
+    { label: "About", href: "/about" },
     { label: "Contact", href: "/contact" },
     { label: "Blog", href: "#blog" },
   ];
 
   return (
     <header
-      className={`fixed left-0 top-0 z-50 mx-auto w-full left-1/2 -translate-x-1/2 px-3 pt-2 md:px-6 max-w-[1522px] transition-all duration-300 ${
-        scrolled
-          ? "bg-gray-800/90 shadow-lg backdrop-blur-md"
-          : "bg-transparent"
-      }`}
+      className={`fixed left-0 top-0 z-50 mx-auto w-full left-1/2 -translate-x-1/2 px-3 pt-2 md:px-6 max-w-[1522px] transition-all duration-300`}
     >
-      <div className="flex h-20 w-full items-center justify-between rounded-3xl">
+      <div
+        className={`flex h-20 w-full items-center justify-between md:px-10 md:py-4 rounded-3xl  ${
+          scrolled
+            ? "bg-gray-800/80 shadow-lg backdrop-blur-md"
+            : ""
+        }`}
+      >
         {/* Logo */}
-        <a href="/" className="inline-flex items-center max-md:h-12 w-26">
+        <a href="/" className="inline-flex items-center max-md:h-12 w-22">
           <img
             src={mobilelogo}
             alt="SS PRIME"
-            className=" w-auto h-full object-contain"
+            className=" w-full h-full object-contain"
           />
         </a>
 
         {/* Desktop Navigation */}
-        <nav className="hidden items-center gap-8 md:flex px-10 py-4 bg-white/20 backdrop-blur-md rounded-3xl">
+        <nav className="hidden items-center gap-8 md:flex ">
           {navLinks.map((link) =>
             link.label === "Projects" ? (
               <ProjectsMegaMenu key={link.label} />
@@ -133,10 +135,7 @@ function Header() {
           </Sheet>
         </div>
       </div>
-      <EnquiryModal
-        open={enquiryOpen}
-        onClose={() => setEnquiryOpen(false)}
-      />
+      <EnquiryModal open={enquiryOpen} onClose={() => setEnquiryOpen(false)} />
     </header>
   );
 }

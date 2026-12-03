@@ -7,6 +7,7 @@ import Footer from "./components/footer";
 const Home = lazy(() => import("@/pages/home/home"));
 const Projects = lazy(() => import("./pages/projects/projects"));
 const Contact = lazy(() => import("./pages/contact/contact"));
+const About = lazy(() => import("./pages/about/about"));
 
 // Lazy loaded component
 const ProjectDetails = lazy(() =>
@@ -27,6 +28,7 @@ function App() {
       <>
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/projects/:slug" element={<ProjectDetails />} />
           <Route path="/projects" element={<Projects />} />

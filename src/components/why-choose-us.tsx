@@ -63,7 +63,7 @@ export function WhyChooseUs() {
               />
 
               <div className="relative z-10">
-                <p className="text-xl font-medium tracking-tight text-slate-900 md:text-5xl ">
+                <p className="text-xl font-medium tracking-tight text-slate-900 md:text-4xl ">
                   {stat.value}
                   <span className="text-[#B68D37]">{stat.accent}</span>
                   {stat.ending}

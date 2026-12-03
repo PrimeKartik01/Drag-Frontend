@@ -114,7 +114,7 @@ function Home() {
         />
       </section>
 
-      <div className=" py-7 bg-[#FFFDF9]">
+      <div className=" pt-7 bg-[#FFFDF9]">
         {/* Featured Projects Section */}
         <section className="px-5 md:px-10">
           <p className="text-xs md:text-sm font-semibold uppercase tracking-widest text-gold flex items-center gap-2 mb-2">

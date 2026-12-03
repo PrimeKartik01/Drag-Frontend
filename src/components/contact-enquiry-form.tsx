@@ -183,41 +183,50 @@ export default function ContactEnquiryForm() {
                 <label className="sr-only" htmlFor="contact-enquiry-email">
                   Email
                 </label>
-                <input
-                  id="contact-enquiry-email"
-                  name="email"
-                  type="email"
-                  autoComplete="email"
-                  placeholder="Email"
-                  aria-label="Email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  className={inputClassName}
-                  required
-                />
-                {fieldErrors.email?.[0] && (
-                  <p className="col-span-2 text-xs text-red-600" role="alert">
-                    {fieldErrors.email[0]}
-                  </p>
-                )}
+                <div>
+                  <input
+                    id="contact-enquiry-email"
+                    name="email"
+                    type="email"
+                    autoComplete="email"
+                    placeholder="Email"
+                    aria-label="Email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    className={inputClassName}
+                    required
+                  />
+                  {fieldErrors.email?.[0] && (
+                    <p className="mt-1 text-xs text-red-600" role="alert">
+                      {fieldErrors.email[0]}
+                    </p>
+                  )}
+                </div>
 
                 <label className="sr-only" htmlFor="contact-enquiry-mobile">
                   Number
                 </label>
-                <input
-                  id="contact-enquiry-mobile"
-                  name="mobile"
-                  type="tel"
-                  autoComplete="tel"
-                  placeholder="Number"
-                  aria-label="Number"
-                  pattern="[6-9][0-9]{9}"
-                  maxLength={10}
-                  value={formData.mobile}
-                  onChange={handleChange}
-                  className={inputClassName}
-                  required
-                />
+                <div>
+                  <input
+                    id="contact-enquiry-mobile"
+                    name="mobile"
+                    type="tel"
+                    autoComplete="tel"
+                    placeholder="Number"
+                    aria-label="Number"
+                    pattern="[6-9][0-9]{9}"
+                    maxLength={10}
+                    value={formData.mobile}
+                    onChange={handleChange}
+                    className={inputClassName}
+                    
+                  />
+                  {fieldErrors.mobile?.[0] && (
+                    <p className="mt-1 text-xs text-red-600" role="alert">
+                      {fieldErrors.mobile[0]}
+                    </p>
+                  )}
+                </div>
 
                 <label className="sr-only" htmlFor="contact-enquiry-project">
                   Project
@@ -229,7 +238,7 @@ export default function ContactEnquiryForm() {
                   value={formData.project}
                   onChange={handleProjectChange}
                   className={inputClassName}
-                  required
+                  
                   disabled={projectsLoading || Boolean(projectsError)}
                 >
                   <option value="">

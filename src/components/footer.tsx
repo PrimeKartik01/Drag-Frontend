@@ -22,7 +22,7 @@ const socialMarks = [
 const quickLinks = [
   { label: "Home", to: "/" },
   { label: "Projects", to: "/projects" },
-  { label: "About Us", to: "/#about" },
+  { label: "About Us", to: "/about" },
   { label: "Contact", to: "/contact" },
 ];
 
