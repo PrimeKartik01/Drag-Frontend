@@ -3,10 +3,21 @@ import {
   useEffect,
   useState,
   type ChangeEvent,
+  type ComponentType,
   type FormEvent,
 } from "react";
 import { createPortal } from "react-dom";
 import axios from "axios";
+import {
+  ArrowRight,
+  Building2,
+  CheckCircle2,
+  Loader2,
+  Mail,
+  Phone,
+  User,
+  X,
+} from "lucide-react";
 import { getProjects } from "@/api/api";
 import type { Project } from "@/types/project";
 import { ChevronDown } from "@/assets/icons/icons";
@@ -51,6 +62,11 @@ const getBudgetForPrice = (price: string | null | undefined): string => {
   return "Above 2 Crore";
 };
 
+type IconType = ComponentType<{ className?: string; "aria-hidden"?: boolean }>;
+
+const fieldBase =
+  "h-11 w-full rounded-xl border bg-slate-50 pl-10 pr-4 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-gold focus:bg-white focus:ring-4 focus:ring-gold/15";
+
 interface DropdownFieldProps {
   id: string;
   label: string;
@@ -58,7 +74,7 @@ interface DropdownFieldProps {
   placeholder: string;
   options: string[];
   onChange: (value: string) => void;
-  className?: string;
+  icon: IconType;
 }
 
 function DropdownField({
@@ -68,7 +84,7 @@ function DropdownField({
   placeholder,
   options,
   onChange,
-  className,
+  icon: Icon,
 }: DropdownFieldProps) {
   const [open, setOpen] = useState(false);
 
@@ -80,18 +96,24 @@ function DropdownField({
             id={id}
             type="button"
             aria-label={label}
-            className={`h-auto w-full justify-between rounded-xl border border-gray-900 bg-white px-4 py-3 text-left text-base font-normal text-gray-900 shadow-none hover:bg-white ${className ?? ""}`}
+            className={`relative justify-between border-slate-200 font-normal shadow-none hover:bg-slate-50 aria-expanded:border-gold aria-expanded:bg-white aria-expanded:ring-4 aria-expanded:ring-gold/15 ${fieldBase}`}
           />
         }
       >
-        <span className={!value ? "text-gray-400" : "text-gray-900"}>
+        <Icon
+          className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-slate-400"
+          aria-hidden
+        />
+        <span className={`truncate ${value ? "text-slate-900" : "text-slate-400"}`}>
           {value || placeholder}
         </span>
-        <ChevronDown className="size-4 shrink-0 text-gray-500" />
+        <ChevronDown
+          className={`size-4 shrink-0 text-slate-400 transition ${open ? "rotate-180" : ""}`}
+        />
       </PopoverTrigger>
 
       <PopoverContent
-        className="w-[220px] p-1 bg-white ring-0"
+        className="w-(--anchor-width) min-w-[220px] rounded-xl bg-white p-1.5 shadow-xl ring-1 ring-slate-200"
         align="start"
         sideOffset={6}
       >
@@ -108,6 +130,7 @@ function DropdownField({
                     onChange(option);
                     setOpen(false);
                   }}
+                  className={option === value ? "font-semibold text-gold" : ""}
                 >
                   {option}
                 </CommandItem>
@@ -117,6 +140,60 @@ function DropdownField({
         </Command>
       </PopoverContent>
     </Popover>
+  );
+}
+
+interface TextFieldProps {
+  id: string;
+  name: keyof EnquiryFormData;
+  label: string;
+  type?: string;
+  value: string;
+  placeholder: string;
+  icon: IconType;
+  autoComplete?: string;
+  pattern?: string;
+  maxLength?: number;
+  inputMode?: "text" | "tel" | "email";
+  error?: string;
+  onChange: (event: ChangeEvent<HTMLInputElement>) => void;
+}
+
+function TextField({
+  id,
+  label,
+  icon: Icon,
+  error,
+  type = "text",
+  ...inputProps
+}: TextFieldProps) {
+  return (
+    <div>
+      <label htmlFor={id} className="mb-1.5 block text-xs font-semibold text-slate-700">
+        {label}
+      </label>
+      <div className="relative">
+        <Icon
+          className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-slate-400"
+          aria-hidden
+        />
+        <input
+          id={id}
+          type={type}
+          required
+          aria-invalid={Boolean(error)}
+          className={`${fieldBase} ${
+            error ? "border-red-400 focus:border-red-500 focus:ring-red-500/15" : "border-slate-200"
+          }`}
+          {...inputProps}
+        />
+      </div>
+      {error && (
+        <p className="mt-1 text-xs text-red-500" role="alert">
+          {error}
+        </p>
+      )}
+    </div>
   );
 }
 
@@ -252,15 +329,26 @@ export default function EnquiryModal({
       setError("Please select a project.");
       return;
     }
-    if (!formData.budget) {
-      setError("Please select a budget.");
-      return;
-    }
 
     try {
       setLoading(true);
 
-      const response = await submitEnquiry(formData);
+      // Always send the selected project's city (and budget from its price),
+      // including when the form was opened with a project pre-filled.
+      const selectedProject =
+        projects.find((project) => project.name === formData.project) ??
+        (projectId != null && formData.project === projectName
+          ? projects.find((project) => project.id === projectId)
+          : undefined);
+
+      const response = await submitEnquiry({
+        ...formData,
+        city: selectedProject
+          ? (selectedProject.city?.name ?? "")
+          : formData.city,
+        budget:
+          formData.budget || getBudgetForPrice(selectedProject?.min_price),
+      });
       if (!response.success) {
         setError(
           response.message ||
@@ -292,13 +380,11 @@ export default function EnquiryModal({
 
   if (!open) return null;
 
-  const inputClassName =
-    "w-full rounded-xl border border-gray-900 bg-white px-4 py-2 text-base text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-[#232833] focus:ring-2 focus:ring-[#232833]/15";
-  const labelClassName = "mb-2 block text-sm font-semibold text-gray-900";
+  const labelClassName = "mb-1.5 block text-xs font-semibold text-slate-700";
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-sm"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) {
           handleClose();
@@ -309,201 +395,215 @@ export default function EnquiryModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="enquiry-title"
-        className="relative max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl bg-white shadow-2xl "
+        className="relative flex max-h-[92vh] w-full max-w-lg overflow-hidden rounded-3xl bg-white shadow-[0_40px_100px_-20px_rgba(0,0,0,0.6)] md:max-w-4xl"
       >
         <button
           type="button"
           onClick={handleClose}
           disabled={loading}
           aria-label="Close enquiry form"
-          className="absolute right-4 top-3 text-3xl leading-none text-gray-500 transition hover:text-gray-900 disabled:opacity-50"
+          className="absolute right-4 top-4 z-10 flex size-9 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/20 disabled:opacity-50 md:bg-slate-100 md:text-slate-500 md:hover:bg-slate-200 md:hover:text-slate-900"
         >
-          &times;
+          <X className="size-4" />
         </button>
 
-        <div className=" bg-slate-900">
-          <div className="flex items-center py-3">
-            <img
-              src={logo}
-              alt="SS Prime Infra"
-              className="h-18 object-cover drop-shadow-lg"
-            />
-            <div>
-              <p className="text-xl md:text-2xl font-medium mt-3 text-white">
-                # Build Trust Yes We Do
-              </p>
-              <p className="text-xs leading-6 text-gray-400 hidden md:block ">
-                {success
-                  ? "Your enquiry has been submitted successfully. Our team will contact you shortly."
-                  : "Share your details and our team will get in touch with you."}
-              </p>
-            </div>
+        {/* Left image panel — desktop only */}
+        <aside className="relative hidden w-2/5 shrink-0 md:block">
+          <img
+            src="/img/about/about.webp"
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 size-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/50 to-slate-950/30" />
+          <img
+            src={logo}
+            alt="SS Prime Infra"
+            className="absolute left-5 top-5 h-14 object-contain drop-shadow-lg"
+          />
+          <div className="absolute inset-x-6 bottom-7 text-white">
+            <p className="text-xs font-bold uppercase tracking-[3px] text-[#D3B267]">
+              # Build Trust Yes We Do
+            </p>
+            <p className="mt-3 text-2xl font-bold leading-snug">
+              Find Your Perfect Property
+            </p>
+            <ul className="mt-5 space-y-2.5 text-sm text-slate-200">
+              {[
+                "100% Legal & RERA Approved",
+                "Direct Developer Rates",
+                "Guided Site Visits",
+              ].map((point) => (
+                <li key={point} className="flex items-center gap-2.5">
+                  <CheckCircle2 className="size-4 shrink-0 text-[#D3B267]" />
+                  {point}
+                </li>
+              ))}
+            </ul>
           </div>
-        </div>
+        </aside>
 
-        {success ? (
-          <div className="rounded-xl bg-green-50 p-6 text-center">
-            <div className="mx-auto mb-4 flex size-14 items-center justify-center rounded-full bg-green-100 text-3xl text-green-600">
-              ✓
-            </div>
-            <h3 className="font-semibold text-green-800">Enquiry Submitted!</h3>
-            <button
-              type="button"
-              onClick={handleClose}
-              className="mt-5 w-full rounded-xl bg-[#232833] px-5 py-3 font-semibold text-white transition hover:bg-[#343a46]"
-            >
-              Close
-            </button>
+        {/* Right: header + form */}
+        <div className="min-w-0 flex-1 overflow-y-auto">
+          {/* Mobile header strip */}
+          <div className="flex items-center gap-3 bg-slate-950 px-5 py-4 md:hidden">
+            <img src={logo} alt="SS Prime Infra" className="h-12 object-contain" />
+            <p className="text-sm font-medium text-[#D3B267]">
+              # Build Trust Yes We Do
+            </p>
           </div>
-        ) : (
-          <form onSubmit={handleSubmit} className="space-y-2 p-4">
-            <div className="grid  gap-3 grid-cols-2">
-              <div>
-                <label htmlFor="enquiry-name" className={labelClassName}>
-                  Name
-                </label>
-                <input
+
+          {success ? (
+            <div className="flex min-h-[420px] flex-col items-center justify-center px-6 py-12 text-center md:px-10">
+              <span className="flex size-16 items-center justify-center rounded-full bg-emerald-50 ring-8 ring-emerald-50/50">
+                <CheckCircle2 className="size-8 text-emerald-600" />
+              </span>
+              <h3 className="mt-6 text-2xl font-bold text-slate-900">
+                Enquiry Submitted!
+              </h3>
+              <p className="mt-2 max-w-sm text-sm leading-6 text-slate-500">
+                Your enquiry has been submitted successfully. Our team will
+                contact you shortly.
+              </p>
+              <button
+                type="button"
+                onClick={handleClose}
+                className="mt-8 w-full max-w-xs rounded-xl bg-slate-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-800"
+              >
+                Close
+              </button>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit} className="p-5 sm:p-7 md:p-9">
+              <div className="mb-6 md:pr-10">
+                <p className="text-xs font-bold uppercase tracking-[3px] text-gold">
+                  Enquire Now
+                </p>
+                <h2
+                  id="enquiry-title"
+                  className="mt-2 text-2xl font-bold text-slate-900 md:text-3xl"
+                >
+                  {projectName ? (
+                    <>
+                      Interested in{" "}
+                      <span className="text-gold">{projectName}</span>?
+                    </>
+                  ) : (
+                    "Get Expert Advice"
+                  )}
+                </h2>
+                <p className="mt-2 text-sm text-slate-500">
+                  Share your details and our team will get in touch with you.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <TextField
                   id="enquiry-name"
-                  type="text"
                   name="name"
+                  label="Full Name"
+                  icon={User}
                   value={formData.name}
                   onChange={handleChange}
-                  placeholder="Enter name"
+                  placeholder="Enter your name"
                   autoComplete="name"
-                  required
-                  className={`text-xs ${inputClassName}`}
                 />
-              </div>
 
-              <div>
-                <label htmlFor="enquiry-city" className={labelClassName}>
-                  City
-                </label>
-                <input
-                  id="enquiry-city"
-                  type="text"
-                  name="city"
-                  value={formData.city}
-                  onChange={handleChange}
-                  placeholder="Enter city"
-                  autoComplete="address-level2"
-                  required
-                  className={`text-xs ${inputClassName}`}
-                />
-              </div>
-
-              <div>
-                <label htmlFor="enquiry-mobile" className={labelClassName}>
-                  Number
-                </label>
-                <input
+                <TextField
                   id="enquiry-mobile"
-                  type="tel"
                   name="mobile"
+                  type="tel"
+                  label="Mobile Number"
+                  icon={Phone}
                   value={formData.mobile}
                   onChange={handleChange}
-                  placeholder="Enter mobile number"
+                  placeholder="10-digit mobile number"
                   pattern="[6-9][0-9]{9}"
                   maxLength={10}
+                  inputMode="tel"
                   autoComplete="tel"
-                  required
-                  className={`text-xs ${inputClassName}`}
+                  error={fieldErrors.mobile}
                 />
-                {fieldErrors.mobile && (
-                  <p className="mt-1 text-xs text-red-500" role="alert">
-                    {fieldErrors.mobile}
-                  </p>
-                )}
+
+                <div className="sm:col-span-2">
+                  <TextField
+                    id="enquiry-email"
+                    name="email"
+                    type="email"
+                    label="Email Address"
+                    icon={Mail}
+                    value={formData.email}
+                    onChange={handleChange}
+                    placeholder="you@example.com"
+                    inputMode="email"
+                    autoComplete="email"
+                    error={fieldErrors.email}
+                  />
+                </div>
+
+                <div className="sm:col-span-2">
+                  <label htmlFor="enquiry-project" className={labelClassName}>
+                    Project
+                  </label>
+                  <DropdownField
+                    id="enquiry-project"
+                    icon={Building2}
+                    label="Interested project"
+                    value={formData.project}
+                    placeholder="Select project"
+                    options={[
+                      ...new Set([
+                        ...(projectName ? [projectName] : []),
+                        ...projects.map((project) => project.name),
+                      ]),
+                    ]}
+                    onChange={handleProjectChange}
+                  />
+                  <input type="hidden" name="project" value={formData.project} />
+                </div>
+
               </div>
 
-              <div>
-                <label htmlFor="enquiry-project" className={labelClassName}>
-                  Project
-                </label>
-                <DropdownField
-                  id="enquiry-project"
-                  className="py-2 text-xs"
-                  label="Interested project"
-                  value={formData.project}
-                  placeholder="Select project"
-                  options={[
-                    ...new Set([
-                      ...(projectName ? [projectName] : []),
-                      ...projects.map((project) => project.name),
-                    ]),
-                  ]}
-                  onChange={handleProjectChange}
-                />
-                <input type="hidden" name="project" value={formData.project} />
-              </div>
-            </div>
+              {error && (
+                <p
+                  className="mt-5 rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm text-red-600"
+                  role="alert"
+                >
+                  {error}
+                </p>
+              )}
 
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-              <div>
-                <label htmlFor="enquiry-email" className={labelClassName}>
-                  Email
-                </label>
-                <input
-                  id="enquiry-email"
-                  type="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  placeholder="Enter email"
-                  autoComplete="email"
-                  required
-                  className={`text-xs ${inputClassName}`}
-                />
-                {fieldErrors.email && (
-                  <p className="mt-1 text-xs text-red-500" role="alert">
-                    {fieldErrors.email}
-                  </p>
-                )}
-              </div>
-
-              <div>
-                <label htmlFor="enquiry-budget" className={labelClassName}>
-                  Budget
-                </label>
-                <DropdownField
-                  id="enquiry-budget"
-                  className="py-2 text-xs"
-                  label="Budget"
-                  value={formData.budget}
-                  placeholder="Select budget"
-                  options={[
-                    "Below 50 Lakh",
-                    "50-70 Lakh",
-                    "70 Lakh-1 Crore",
-                    "1-2 Crore",
-                    "Above 2 Crore",
-                  ]}
-                  onChange={(budget) =>
-                    setFormData((previous) => ({ ...previous, budget }))
-                  }
-                />
-                <input type="hidden" name="budget" value={formData.budget} />
-              </div>
-            </div>
-
-            {error && (
-              <p
-                className="rounded-lg bg-red-50 p-3 text-sm text-red-600"
-                role="alert"
+              <button
+                type="submit"
+                disabled={loading}
+                className="group mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-gold px-5 py-3.5 text-sm font-semibold text-white shadow-[0_12px_30px_-12px_rgba(182,141,55,0.8)] transition hover:bg-gold-100 disabled:cursor-not-allowed disabled:opacity-60"
               >
-                {error}
-              </p>
-            )}
+                {loading ? (
+                  <>
+                    <Loader2 className="size-4 animate-spin" />
+                    Submitting...
+                  </>
+                ) : (
+                  <>
+                    Enquire Now
+                    <ArrowRight className="size-4 transition group-hover:translate-x-1" />
+                  </>
+                )}
+              </button>
 
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full mt-2 rounded-xl bg-[#232833] px-5 py-3.5 font-semibold text-white shadow-md transition hover:bg-[#343a46] disabled:cursor-not-allowed disabled:opacity-60"
-            >
-              {loading ? "Submitting..." : "Enquire Now"}
-            </button>
-          </form>
-        )}
+              <p className="mt-4 flex items-center justify-center gap-1.5 text-xs text-slate-500">
+                <Phone className="size-3.5 text-gold" aria-hidden />
+                Prefer to talk?{" "}
+                <a
+                  href="tel:+919236079765"
+                  className="font-semibold text-slate-900 hover:text-gold"
+                >
+                  +91 92360 79765
+                </a>
+              </p>
+            </form>
+          )}
+        </div>
       </div>
     </div>,
     document.body,
