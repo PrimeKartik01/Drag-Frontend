@@ -1,0 +1,11 @@
+# SPA fallback for React Router (BrowserRouter).
+# Serve real files/folders as-is; send every other path (/about, /contact,
+# /projects/some-slug ...) to index.html so React can render the route.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /index.html [L]
+</IfModule>
