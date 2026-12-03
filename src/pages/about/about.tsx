@@ -44,7 +44,18 @@ export default function About() {
       <Header />
 
       {/* ───────── Hero ───────── */}
-      <section className="relative bg-slate-950 px-5 pb-40 pt-36 text-center sm:px-8 md:pb-56 md:pt-44">
+      <section className="relative overflow-hidden bg-slate-950 px-5 pb-28 pt-36 text-center sm:px-8 md:pb-56 md:pt-44">
+        {/* Mobile-only background photo */}
+        <img
+          src={hero.mobileImage}
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 size-full object-cover opacity-40 md:hidden"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-b from-slate-950/80 via-slate-950/60 to-slate-950 md:hidden"
+        />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(211,178,103,0.18),transparent_60%)]"
@@ -88,20 +99,18 @@ export default function About() {
       </section>
 
       {/* Overlapping image + highlights bar */}
-      <section className="relative z-10 mx-auto -mt-28 w-full max-w-[1440px] px-5 sm:px-8 md:-mt-40">
-        <div className="relative overflow-hidden rounded-[2rem] shadow-[0_40px_80px_-30px_rgba(15,23,42,0.55)]">
-          <picture>
-            <source media="(max-width: 767px)" srcSet={hero.mobileImage} />
-            <img
-              src={hero.desktopImage}
-              alt={hero.imageAlt}
-              className="aspect-[4/5] w-full object-cover sm:aspect-[16/8] md:aspect-[16/7]"
-            />
-          </picture>
+      <section className="relative z-10 mx-auto -mt-16 w-full max-w-[1440px] px-5 sm:px-8 md:-mt-40">
+        {/* Desktop-only overlapping photo (mobile shows it inside the hero) */}
+        <div className="relative hidden overflow-hidden rounded-[2rem] shadow-[0_40px_80px_-30px_rgba(15,23,42,0.55)] md:block">
+          <img
+            src={hero.desktopImage}
+            alt={hero.imageAlt}
+            className="aspect-[16/7] w-full object-cover"
+          />
           <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-slate-950/70 to-transparent" />
         </div>
 
-        <ul className="relative mx-auto -mt-16 grid max-w-6xl grid-cols-2 gap-px overflow-hidden rounded-2xl border border-slate-200 bg-slate-200 shadow-[0_25px_50px_-30px_rgba(15,23,42,0.45)] sm:mx-6 md:-mt-14 lg:grid-cols-4">
+        <ul className="relative mx-auto grid w-full max-w-6xl grid-cols-2 gap-px overflow-hidden rounded-2xl border border-slate-200 bg-slate-200 shadow-[0_25px_50px_-30px_rgba(15,23,42,0.45)] md:-mt-14 md:w-[calc(100%-3rem)] lg:grid-cols-4">
           {legacy.highlights.map((item, i) => {
             const Icon = highlightIcons[i];
             return (
@@ -147,7 +156,7 @@ export default function About() {
               </strong>
               , {legacy.paragraphs[0]}
             </p>
-            <p className="mt-6 text-sm leading-7 text-slate-600 md:text-base md:leading-8">
+            <p className="mt-6 leading-7 text-slate-600 md:text-base md:leading-8">
               {legacy.paragraphs[1]}
             </p>
 
