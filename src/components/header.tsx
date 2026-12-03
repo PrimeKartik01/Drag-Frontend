@@ -1,5 +1,17 @@
 import { useEffect, useState } from "react";
-import { Menu } from "lucide-react";
+import {
+  Building2,
+  ChevronRight,
+  Home,
+  Info,
+  Mail,
+  Menu,
+  Newspaper,
+  Phone,
+  PhoneCall,
+} from "lucide-react";
+import { useLocation } from "react-router-dom";
+import { contactPageData } from "@/data/contact";
 import mobilelogo from "@/assets/img/mobilelogo.svg";
 import ProjectsMegaMenu from "./projects-mega-menu";
 import EnquiryModal from "./enquiry/components/enquiry-modal";
@@ -8,6 +20,7 @@ import {
   Sheet,
   SheetContent,
   SheetHeader,
+  SheetTitle,
   SheetTrigger,
 } from "../../@/components/ui/sheet";
 
@@ -15,6 +28,7 @@ function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [enquiryOpen, setEnquiryOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { pathname } = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -35,6 +49,17 @@ function Header() {
     { label: "Contact", href: "/contact" },
     { label: "Blog", href: "#blog" },
   ];
+
+  const mobileIcons: Record<string, typeof Home> = {
+    Home,
+    Projects: Building2,
+    About: Info,
+    Contact: PhoneCall,
+    Blog: Newspaper,
+  };
+
+  const isActive = (href: string) =>
+    href === "/" ? pathname === "/" : href.startsWith("/") && pathname.startsWith(href);
 
   return (
     <header
@@ -98,39 +123,100 @@ function Header() {
 
             <SheetContent
               side="right"
-              className="w-[300px] border-white/10 bg-gray-900 text-white sm:w-[360px] duration-600 ease-in-out data-[state=open]:slide-in-from-right data-[state=closed]:slide-out-to-right"
+              className="group w-[85%] gap-0 overflow-hidden border-white/10 bg-gradient-to-b from-slate-900 via-slate-950 to-slate-950 p-0 text-white sm:max-w-sm"
             >
-              <SheetHeader>
-                <a href="/" className="inline-flex items-center">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-24 -top-24 size-64 rounded-full bg-[#D3B267]/20 blur-3xl"
+              />
+
+              <SheetHeader className="relative border-b border-white/10 px-6 pb-4 pt-5">
+                <SheetTitle className="sr-only">Navigation menu</SheetTitle>
+                <a href="/" className="inline-flex w-fit items-center">
                   <img
                     src={mobilelogo}
                     alt="SS PRIME"
-                    className="h-24 w-30 object-contain"
+                    className="h-14 w-auto object-contain"
                   />
                 </a>
               </SheetHeader>
 
-              <nav className=" flex flex-col gap-2 px-4">
-                {navLinks.map((link) => (
-                  <a
-                    key={link.label}
-                    href={link.href}
-                    className="rounded-lg px-4 py-3 text-sm font-medium text-white/70 transition hover:bg-white/10"
-                  >
-                    {link.label}
-                  </a>
-                ))}
+              <nav className="relative flex-1 overflow-y-auto px-4 py-6">
+                <p className="mb-3 px-3 text-[10px] font-bold uppercase tracking-[3px] text-white/40">
+                  Menu
+                </p>
+                <ul className="space-y-1">
+                  {navLinks.map((link, index) => {
+                    const Icon = mobileIcons[link.label] ?? Home;
+                    const active = isActive(link.href);
+                    return (
+                      <li
+                        key={link.label}
+                        style={{ transitionDelay: `${120 + index * 60}ms` }}
+                        className="transition-[opacity,translate] duration-500 ease-out group-data-starting-style:translate-x-8 group-data-starting-style:opacity-0"
+                      >
+                        <a
+                          href={link.href}
+                          onClick={() => setMobileMenuOpen(false)}
+                          aria-current={active ? "page" : undefined}
+                          className={`group/link relative flex items-center gap-3 rounded-xl px-3 py-3 text-[15px] font-medium transition-colors ${
+                            active
+                              ? "bg-white/[0.07] text-white"
+                              : "text-white/70 hover:bg-white/5 hover:text-white"
+                          }`}
+                        >
+                          {active && (
+                            <span className="absolute inset-y-2 left-0 w-1 rounded-full bg-[#D3B267]" />
+                          )}
+                          <span
+                            className={`flex size-9 items-center justify-center rounded-lg transition-colors ${
+                              active
+                                ? "bg-[#D3B267] text-slate-950"
+                                : "bg-white/5 text-[#D3B267] group-hover/link:bg-white/10"
+                            }`}
+                          >
+                            <Icon className="size-4" />
+                          </span>
+                          <span className="flex-1">{link.label}</span>
+                          <ChevronRight className="size-4 text-white/30 transition-transform group-hover/link:translate-x-0.5 group-hover/link:text-white/60" />
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </nav>
 
+              <div
+                style={{ transitionDelay: `${120 + navLinks.length * 60}ms` }}
+                className="relative space-y-4 border-t border-white/10 px-6 py-6 transition-[opacity,translate] duration-500 ease-out group-data-starting-style:translate-y-4 group-data-starting-style:opacity-0"
+              >
                 <Button
                   onClick={() => {
                     setMobileMenuOpen(false);
                     setEnquiryOpen(true);
                   }}
-                  className="w-full rounded-xl bg-gold text-white hover:bg-gold-100"
+                  className="h-12 w-full rounded-xl bg-gold text-sm font-semibold text-white shadow-[0_12px_30px_-12px_rgba(182,141,55,0.9)] hover:bg-gold-100"
                 >
                   Enquire Now
                 </Button>
-              </nav>
+
+                <div className="space-y-2.5 text-sm">
+                  <a
+                    href={contactPageData.getInTouch.cards[0].href ?? "tel:+919236079765"}
+                    className="flex items-center gap-3 text-white/70 transition hover:text-white"
+                  >
+                    <Phone className="size-4 text-[#D3B267]" />
+                    {contactPageData.getInTouch.cards[0].value}
+                  </a>
+                  <a
+                    href={contactPageData.email.href}
+                    className="flex items-center gap-3 text-white/70 transition hover:text-white"
+                  >
+                    <Mail className="size-4 text-[#D3B267]" />
+                    {contactPageData.email.address}
+                  </a>
+                </div>
+              </div>
             </SheetContent>
           </Sheet>
         </div>
