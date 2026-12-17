@@ -3,6 +3,7 @@ import {
   BriefcaseBusiness,
   CalendarDays,
   CheckCircle2,
+  ChevronDown,
   Clock3,
   MapPin,
   Search,
@@ -55,6 +56,7 @@ export default function Careers() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [search, setSearch] = useState("");
+  const [expandedJobs, setExpandedJobs] = useState<Set<number>>(() => new Set());
   const [selectedJob, setSelectedJob] = useState<JobPost | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
@@ -235,10 +237,12 @@ export default function Careers() {
           <div className="grid gap-5">
             {filteredJobs.map((job) => {
               const deadline = formatDeadline(job);
+              const description = jobDescription(job);
+              const descriptionExpanded = expandedJobs.has(job.id);
               return (
                 <article
                   key={job.id}
-                  className="rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_16px_45px_-32px_rgba(15,23,42,0.35)] transition hover:border-gold/50 md:p-7"
+                  className="relative rounded-2xl border border-slate-200 bg-white p-6 pb-16 shadow-[0_16px_45px_-32px_rgba(15,23,42,0.35)] transition hover:border-gold/50 md:p-7 md:pb-16"
                 >
                   <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
                     <div className="max-w-3xl">
@@ -267,9 +271,13 @@ export default function Careers() {
                         )}
                       </div>
 
-                      {jobDescription(job) && (
-                        <p className="mt-5 line-clamp-3 text-sm leading-7 text-slate-600">
-                          {jobDescription(job)}
+                      {description && (
+                        <p
+                          id={`job-description-${job.id}`}
+                          hidden={!descriptionExpanded}
+                          className="mt-5 whitespace-pre-line text-sm leading-7 text-slate-600"
+                        >
+                          {description}
                         </p>
                       )}
                       {job.salary || job.salary_range ? (
@@ -287,6 +295,29 @@ export default function Careers() {
                       Apply Now
                     </button>
                   </div>
+                  {description && (
+                    <button
+                      type="button"
+                      aria-label={`${descriptionExpanded ? "Hide" : "Show"} description for ${jobTitle(job)}`}
+                      aria-expanded={descriptionExpanded}
+                      aria-controls={`job-description-${job.id}`}
+                      onClick={() =>
+                        setExpandedJobs((current) => {
+                          const next = new Set(current);
+                          if (descriptionExpanded) next.delete(job.id);
+                          else next.add(job.id);
+                          return next;
+                        })
+                      }
+                      className="absolute bottom-4 right-5 flex size-9 items-center justify-center rounded-full border border-gold/40 text-gold transition hover:bg-gold hover:text-white md:right-6"
+                    >
+                      <ChevronDown
+                        size={19}
+                        className={`transition-transform ${descriptionExpanded ? "rotate-180" : ""}`}
+                        aria-hidden="true"
+                      />
+                    </button>
+                  )}
                 </article>
               );
             })}
