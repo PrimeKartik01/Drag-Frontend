@@ -34,16 +34,12 @@ export const applyForJob = async (
   formData.append("name", application.name);
   formData.append("email", application.email);
   formData.append("phone", application.phone);
-
-  if (application.experience) {
-    formData.append("experience", application.experience);
-  }
-  if (application.coverLetter) {
-    formData.append("cover_letter", application.coverLetter);
-  }
-  if (application.resume) {
-    formData.append("resume", application.resume);
-  }
+  formData.append("experience", String(application.experience));
+  formData.append("location", application.location);
+  formData.append("status", "new");
+  formData.append("notes", application.notes);
+  formData.append("photo", application.photo);
+  formData.append("resume", application.resume);
 
   const response = await api.post("/candidates", formData);
   return response.data;

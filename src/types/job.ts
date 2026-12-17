@@ -34,7 +34,9 @@ export interface CandidateApplication {
   name: string;
   email: string;
   phone: string;
-  experience: string;
-  coverLetter: string;
-  resume: File | null;
+  experience: number;
+  location: string;
+  notes: string;
+  photo: File;
+  resume: File;
 }

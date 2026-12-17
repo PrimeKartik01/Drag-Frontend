@@ -108,7 +108,20 @@ export default function Careers() {
 
     const form = event.currentTarget;
     const formData = new FormData(form);
+    const experience = Number(formData.get("experience"));
+    const photo = formData.get("photo");
     const resume = formData.get("resume");
+    const photoFile = photo instanceof File ? photo : null;
+    const resumeFile = resume instanceof File ? resume : null;
+
+    if (!photoFile || photoFile.size > 1024 * 1024) {
+      setSubmitError("Please upload a photo no larger than 1MB.");
+      return;
+    }
+    if (!resumeFile || resumeFile.size > 2048 * 1024) {
+      setSubmitError("Please upload a resume no larger than 2MB.");
+      return;
+    }
 
     setSubmitting(true);
     setSubmitError("");
@@ -119,9 +132,11 @@ export default function Careers() {
         name: String(formData.get("name") || "").trim(),
         email: String(formData.get("email") || "").trim(),
         phone: String(formData.get("phone") || "").trim(),
-        experience: String(formData.get("experience") || "").trim(),
-        coverLetter: String(formData.get("coverLetter") || "").trim(),
-        resume: resume instanceof File ? resume : null,
+        experience,
+        location: String(formData.get("location") || "").trim(),
+        notes: String(formData.get("notes") || "").trim(),
+        photo: photoFile,
+        resume: resumeFile,
       });
       setSubmitted(true);
       form.reset();
@@ -335,6 +350,8 @@ export default function Careers() {
                     <input
                       name="name"
                       required
+                      minLength={3}
+                      maxLength={255}
                       autoComplete="name"
                       className="mt-2 h-12 w-full rounded-xl border border-slate-200 px-4 font-normal outline-none transition focus:border-gold focus:ring-2 focus:ring-gold/15"
                     />
@@ -345,6 +362,7 @@ export default function Careers() {
                       name="email"
                       type="email"
                       required
+                      maxLength={255}
                       autoComplete="email"
                       className="mt-2 h-12 w-full rounded-xl border border-slate-200 px-4 font-normal outline-none transition focus:border-gold focus:ring-2 focus:ring-gold/15"
                     />
@@ -355,26 +373,67 @@ export default function Careers() {
                       name="phone"
                       type="tel"
                       required
+                      inputMode="numeric"
+                      pattern="[0-9]{10}"
+                      minLength={10}
+                      maxLength={10}
                       autoComplete="tel"
                       className="mt-2 h-12 w-full rounded-xl border border-slate-200 px-4 font-normal outline-none transition focus:border-gold focus:ring-2 focus:ring-gold/15"
                     />
                   </label>
                   <label className="text-sm font-semibold text-slate-700">
-                    Experience
+                    Experience (years) *
                     <input
                       name="experience"
-                      placeholder="e.g. 3 years"
+                      type="number"
+                      required
+                      min={0}
+                      max={60}
+                      step={1}
+                      placeholder="e.g. 3"
+                      className="mt-2 h-12 w-full rounded-xl border border-slate-200 px-4 font-normal outline-none transition focus:border-gold focus:ring-2 focus:ring-gold/15"
+                    />
+                  </label>
+                  <label className="text-sm font-semibold text-slate-700">
+                    Current Location *
+                    <input
+                      name="location"
+                      required
+                      maxLength={255}
+                      autoComplete="address-level2"
                       className="mt-2 h-12 w-full rounded-xl border border-slate-200 px-4 font-normal outline-none transition focus:border-gold focus:ring-2 focus:ring-gold/15"
                     />
                   </label>
                 </div>
 
                 <label className="mt-5 block text-sm font-semibold text-slate-700">
-                  Cover Letter
+                  Notes *
                   <textarea
-                    name="coverLetter"
+                    name="notes"
+                    required
                     rows={4}
                     className="mt-2 w-full resize-y rounded-xl border border-slate-200 px-4 py-3 font-normal outline-none transition focus:border-gold focus:ring-2 focus:ring-gold/15"
+                  />
+                </label>
+
+                <label className="mt-5 block rounded-xl border border-dashed border-slate-300 px-5 py-5 text-sm font-semibold text-slate-700 transition hover:border-gold">
+                  <span className="flex items-center gap-3">
+                    <span className="flex size-10 items-center justify-center rounded-full bg-[#F7F0DE] text-gold">
+                      <Upload size={18} />
+                    </span>
+                    <span>
+                      Upload Photo *
+                      <span className="mt-1 block text-xs font-normal text-slate-500">
+                        JPG, PNG, or WEBP (max 1MB)
+                      </span>
+                    </span>
+                  </span>
+                  <input
+                    name="photo"
+                    type="file"
+                    required
+                    accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
+                    className="mt-4 block w-full text-xs text-slate-500 file:mr-4 file:rounded-lg file:border-0 file:bg-slate-900 file:px-4 file:py-2 file:text-xs file:font-semibold file:text-white"
                   />
                 </label>
 
@@ -393,6 +452,7 @@ export default function Careers() {
                   <input
                     name="resume"
                     type="file"
+                    required
                     accept=".pdf,.doc,.docx"
                     className="mt-4 block w-full text-xs text-slate-500 file:mr-4 file:rounded-lg file:border-0 file:bg-slate-900 file:px-4 file:py-2 file:text-xs file:font-semibold file:text-white"
                   />
