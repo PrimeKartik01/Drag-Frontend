@@ -9,6 +9,7 @@ import {
   Newspaper,
   Phone,
   PhoneCall,
+  BriefcaseBusiness,
 } from "lucide-react";
 import { useLocation } from "react-router-dom";
 import { contactPageData } from "@/data/contact";
@@ -47,6 +48,7 @@ function Header() {
     { label: "Projects", href: "/projects" },
     { label: "About", href: "/about" },
     { label: "Contact", href: "/contact" },
+    { label: "Careers", href: "/careers" },
     { label: "Blog", href: "#blog" },
   ];
 
@@ -55,6 +57,7 @@ function Header() {
     Projects: Building2,
     About: Info,
     Contact: PhoneCall,
+    Careers: BriefcaseBusiness,
     Blog: Newspaper,
   };
 
