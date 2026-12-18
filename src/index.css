@@ -44,6 +44,16 @@ html {
   opacity: 1;
 }
 
+.our-managers-carousel .swiper-pagination-bullet {
+  background: #b68d37;
+  opacity: 0.35;
+}
+
+.our-managers-carousel .swiper-pagination-bullet-active {
+  background: #b68d37;
+  opacity: 1;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .why-choose-wave {
     animation: none;

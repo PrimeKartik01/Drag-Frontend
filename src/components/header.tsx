@@ -6,7 +6,6 @@ import {
   Info,
   Mail,
   Menu,
-  Newspaper,
   Phone,
   PhoneCall,
   BriefcaseBusiness,
@@ -49,7 +48,6 @@ function Header() {
     { label: "About", href: "/about" },
     { label: "Contact", href: "/contact" },
     { label: "Careers", href: "/careers" },
-    { label: "Blog", href: "#blog" },
   ];
 
   const mobileIcons: Record<string, typeof Home> = {
@@ -58,7 +56,6 @@ function Header() {
     About: Info,
     Contact: PhoneCall,
     Careers: BriefcaseBusiness,
-    Blog: Newspaper,
   };
 
   const isActive = (href: string) =>

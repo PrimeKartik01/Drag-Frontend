@@ -2,21 +2,41 @@ import { useEffect, useMemo, useState } from "react";
 
 import { getProjects } from "@/api/api";
 import type { Project } from "@/types/project";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Autoplay, EffectFade } from "swiper/modules";
 
 import ProjectSearch from "@/features/projects/components/project-search";
 import ProjectSlider from "@/features/projects/components/project-slider";
-import heroVideo from "@/assets/icons/video/Website-video.mp4";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 
 import "swiper/css";
-import "swiper/css/pagination";
+import "swiper/css/effect-fade";
 
 import Header from "../../components/header";
 import { TrendingHighlights } from "../../components/trending-highlights";
 import { AboutUs } from "../../components/about-us";
 import { WhyChooseUs } from "../../components/why-choose-us";
 import ContactEnquiryForm from "../../components/contact-enquiry-form";
+import OurManagers from "../../components/our-managers";
+
+const heroBanners = [
+  {
+    desktop: "/img/banner_images/sspi_website_banner_1.webp",
+    mobile: "/img/banner_images/banner_mobile_images/mobile_banner_1.webp",
+    alt: "Build trust, yes we do — Pune and Gurugram",
+  },
+  {
+    desktop: "/img/banner_images/sspi_website_banner_2.webp",
+    mobile: "/img/banner_images/banner_mobile_images/mobile_banner_2.webp",
+    alt: "Give your family the space they deserve",
+  },
+  {
+    desktop: "/img/banner_images/sspi_website_banner_3.webp",
+    mobile: "/img/banner_images/banner_mobile_images/mobile_banner_3.webp",
+    alt: "Peace, privacy and open skies",
+  },
+];
 
 function Home() {
   const [projects, setProjects] = useState<Project[]>([]);
@@ -85,17 +105,30 @@ function Home() {
     <main className="mx-auto w-full max-w-[1522px]">
       <Header />
       {/* Hero Section */}
-      <section className="relative isolate flex h-[32rem] items-center overflow-hidden px-4 py-16 md:py-24">
-        <video
-          className="absolute inset-0 top-0 -z-20 size-full object-cover"
-          src={heroVideo}
-          autoPlay
-          muted
+      <section className="relative isolate flex h-[32rem] items-center overflow-hidden md:aspect-[1879/834] md:h-auto  inset-0 bg-black/60">
+        <Swiper
+          modules={[Autoplay, EffectFade]}
+          autoplay={{ delay: 5000, disableOnInteraction: false }}
+          effect="fade"
+          fadeEffect={{ crossFade: true }}
+          speed={1000}
           loop
-          playsInline
-          aria-hidden="true"
-        />
-        <div className="absolute inset-0 bg-black/55" />
+          className="absolute inset-0 -z-20 size-full"
+        >
+          {heroBanners.map((banner) => (
+            <SwiperSlide key={banner.desktop}>
+              <picture className="block size-full">
+                <source media="(max-width: 767px)" srcSet={banner.mobile} />
+                <img
+                  src={banner.desktop}
+                  alt={banner.alt}
+                  className="size-full object-cover"
+                />
+              </picture>
+            </SwiperSlide>
+          ))}
+        </Swiper>
+        <div className="absolute inset-0 bg-black/10" />
 
         <ProjectSearch
           projects={projects}
@@ -168,6 +201,7 @@ function Home() {
         <AboutUs />
         <TrendingHighlights projects={projects} />
         <WhyChooseUs />
+        <OurManagers />
         <ContactEnquiryForm />
       </div>
     </main>
