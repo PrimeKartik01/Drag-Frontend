@@ -2,6 +2,7 @@
 import { lazy, Suspense } from "react";
 import { Route, Routes } from "react-router-dom";
 import Footer from "./components/footer";
+import ScrollToTop from "./components/scroll-to-top";
 
 // Lazy loaded pages
 const Home = lazy(() => import("@/pages/home/home"));
@@ -30,6 +31,7 @@ function App() {
       }
     >
       <>
+        <ScrollToTop />
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />

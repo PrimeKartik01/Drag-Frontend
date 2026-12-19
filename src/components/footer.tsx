@@ -17,8 +17,12 @@ const quickLinks = [
   { label: "Home", to: "/" },
   { label: "Projects", to: "/projects" },
   { label: "About Us", to: "/about" },
+  { label: "Careers", to: "/careers" },
   { label: "Contact", to: "/contact" },
 ];
+
+const scrollToTop = () =>
+  window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
 
 function getProjectCategories(projects: Project[]): PropertyCategory[] {
   const categories = new Map<number, PropertyCategory>();
@@ -101,6 +105,7 @@ export default function Footer() {
                   <li key={link.label}>
                     <Link
                       to={link.to}
+                      onClick={scrollToTop}
                       className="transition hover:text-amber-500"
                     >
                       {link.label}
@@ -129,6 +134,7 @@ export default function Footer() {
                     <li key={category.id}>
                       <Link
                         to={`/projects?category=${encodeURIComponent(category.name)}`}
+                        onClick={scrollToTop}
                         className="transition hover:text-amber-500"
                       >
                         {category.name}
