@@ -7,6 +7,17 @@
   --color-gold: #B68D37;
   --color-gold-100: #9a7229;
   --color-gold-200: #ffdb8f;
+
+  --animate-marquee: marquee var(--marquee-duration, 30s) linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
 }
 
 * {

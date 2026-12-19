@@ -1,17 +1,11 @@
 import { useEffect, useState } from "react";
-import { Camera, Mail, MapPin, Phone, Play } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import { Link } from "react-router-dom";
 
 import { getProjects } from "@/api/api";
 import type { PropertyCategory, Project } from "@/types/project";
 import mobileLogo from "@/assets/img/mobilelogo.svg";
-
-const socialMarks = [
-  { label: "Facebook", mark: "f" },
-  { label: "Instagram", Icon: Camera },
-  { label: "LinkedIn", mark: "in" },
-  { label: "YouTube", Icon: Play },
-];
+import { socialLinks } from "./social-icons";
 
 const quickLinks = [
   { label: "Home", to: "/" },
@@ -78,18 +72,19 @@ export default function Footer() {
               dream homes from India&apos;s leading developers.
             </p>
 
-            <div aria-hidden="true" className="mt-7 flex gap-4">
-              {socialMarks.map(({ label, Icon, mark }) => (
-                <span
+            <div className="mt-7 flex flex-wrap gap-4">
+              {socialLinks.map(({ label, href, Icon }) => (
+                <a
                   key={label}
-                  className="flex size-11 items-center justify-center rounded-full border border-slate-700 transition hover:border-amber-500 hover:bg-amber-500"
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`SS Prime Infra on ${label}`}
+                  title={label}
+                  className="flex size-11 items-center justify-center rounded-full border border-slate-700 transition hover:border-amber-500 hover:bg-amber-500 hover:text-white"
                 >
-                  {Icon ? (
-                    <Icon size={17} />
-                  ) : (
-                    <span className="text-sm font-bold">{mark}</span>
-                  )}
-                </span>
+                  <Icon className="size-[17px]" />
+                </a>
               ))}
             </div>
           </div>

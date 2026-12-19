@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from "react";
 
 import { getProjects } from "@/api/api";
 import type { Project } from "@/types/project";
-import image from "@/assets/img/image.png";
 
 import { ProjectCard } from "@/features/projects/components/project-card";
 import Header from "../../components/header";
@@ -147,11 +146,18 @@ function Projects() {
     <main className="mx-auto min-h-screen w-full max-w-[1522px]">
       <Header />
       <section className="relative h-[40vh] w-full overflow-hidden md:h-[50vh]">
-        <img
-          src={image}
-          alt="SS Prime Properties"
-          className="absolute inset-0 h-full w-full object-cover"
-        />
+        <picture>
+          <source
+            media="(max-width: 767px)"
+            srcSet="/img/projects/projects_banner_mobile.webp"
+          />
+          <img
+            src="/img/projects/projects_banner.webp"
+            alt="SS Prime Properties"
+            fetchPriority="high"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        </picture>
 
         <div className="absolute inset-0 bg-black/50" />
 
