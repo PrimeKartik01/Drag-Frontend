@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import {
+  ArrowRight,
   BriefcaseBusiness,
   CalendarDays,
   CheckCircle2,
@@ -191,6 +192,17 @@ export default function Careers() {
             <h2 className="mt-3 text-3xl font-bold text-slate-900 md:text-4xl">
               Find Your Next Role
             </h2>
+            <span aria-hidden="true" className="mt-4 block h-1 w-14 rounded-full bg-gradient-to-r from-gold to-gold-200" />
+            {!loading && !error && (
+              <p className="mt-4 flex items-center gap-2 text-sm text-slate-600">
+                <span className="relative flex size-2.5">
+                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex size-2.5 rounded-full bg-emerald-500" />
+                </span>
+                {filteredJobs.length} {filteredJobs.length === 1 ? "role" : "roles"}{" "}
+                {search ? "matching your search" : "open right now"}
+              </p>
+            )}
           </div>
 
           <label className="relative block w-full md:w-[360px]">
@@ -205,7 +217,7 @@ export default function Careers() {
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               placeholder="Search role or location"
-              className="h-12 w-full rounded-xl border border-slate-200 bg-white pl-11 pr-4 text-sm text-slate-900 outline-none transition focus:border-gold focus:ring-2 focus:ring-gold/15"
+              className="h-12 w-full rounded-full border border-slate-200 bg-white pl-11 pr-5 text-sm shadow-sm text-slate-900 outline-none transition focus:border-gold focus:ring-2 focus:ring-gold/15"
             />
           </label>
         </div>
@@ -241,71 +253,84 @@ export default function Careers() {
             </p>
           </div>
         ) : (
-          <div className="grid gap-5">
+          <div className="grid gap-4">
             {filteredJobs.map((job) => {
               const deadline = formatDeadline(job);
               const description = jobDescription(job);
               const descriptionExpanded = expandedJobs.has(job.id);
+              const salary = job.salary || job.salary_range;
               return (
                 <article
                   key={job.id}
-                  className="relative rounded-2xl border border-slate-200 bg-white p-6 pb-16 shadow-[0_16px_45px_-32px_rgba(15,23,42,0.35)] transition hover:border-gold/50 md:p-7 md:pb-16"
+                  className="group relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_16px_45px_-36px_rgba(15,23,42,0.45)] transition duration-300 hover:-translate-y-0.5 hover:border-gold/40 hover:shadow-[0_22px_50px_-30px_rgba(182,141,55,0.45)] md:p-6"
                 >
-                  <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
-                    <div className="max-w-3xl">
-                      <h3 className="text-xl font-bold text-slate-900 md:text-2xl">
-                        {jobTitle(job)}
-                      </h3>
-
-                      <div className="mt-4 flex flex-wrap gap-x-5 gap-y-3 text-sm text-slate-600">
-                        <span className="flex items-center gap-2">
-                          <MapPin size={16} className="text-gold" />
-                          {jobLocation(job)}
-                        </span>
-                        <span className="flex items-center gap-2">
-                          <BriefcaseBusiness size={16} className="text-gold" />
-                          {jobType(job)}
-                        </span>
-                        <span className="flex items-center gap-2">
-                          <Clock3 size={16} className="text-gold" />
-                          {jobExperience(job)}
-                        </span>
-                        {deadline && (
-                          <span className="flex items-center gap-2">
-                            <CalendarDays size={16} className="text-gold" />
-                            Apply by {deadline}
-                          </span>
-                        )}
+                  <div className="flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
+                    <div className="flex min-w-0 gap-4">
+                      <div className="hidden size-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#F7F0DE] to-[#EFE2BF] text-gold transition-transform duration-300 group-hover:scale-105 sm:flex">
+                        <BriefcaseBusiness size={22} aria-hidden="true" />
                       </div>
 
-                      {description && (
-                        <p
-                          id={`job-description-${job.id}`}
-                          hidden={!descriptionExpanded}
-                          className="mt-5 whitespace-pre-line text-sm leading-7 text-slate-600"
-                        >
-                          {description}
-                        </p>
-                      )}
-                      {job.salary || job.salary_range ? (
-                        <p className="mt-4 text-sm font-semibold text-slate-900">
-                          {job.salary || job.salary_range}
-                        </p>
-                      ) : null}
+                      <div className="min-w-0 max-w-3xl">
+                        <h3 className="text-lg font-bold text-slate-900 transition-colors group-hover:text-gold-100 md:text-xl">
+                          {jobTitle(job)}
+                        </h3>
+
+                        <div className="mt-3 flex flex-wrap gap-2 text-xs font-medium text-slate-700">
+                          <span className="flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1.5">
+                            <MapPin size={14} className="text-gold" aria-hidden="true" />
+                            {jobLocation(job)}
+                          </span>
+                          <span className="flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1.5">
+                            <BriefcaseBusiness size={14} className="text-gold" aria-hidden="true" />
+                            {jobType(job)}
+                          </span>
+                          <span className="flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1.5">
+                            <Clock3 size={14} className="text-gold" aria-hidden="true" />
+                            {jobExperience(job)}
+                          </span>
+                          {salary && (
+                            <span className="flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1.5 font-semibold text-emerald-700">
+                              {salary}
+                            </span>
+                          )}
+                        </div>
+
+                        {description && (
+                          <p
+                            id={`job-description-${job.id}`}
+                            className={`mt-4 whitespace-pre-line text-sm leading-6 text-slate-600 ${descriptionExpanded ? "" : "line-clamp-2"}`}
+                          >
+                            {description}
+                          </p>
+                        )}
+                      </div>
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={() => openApplication(job)}
-                      className="shrink-0 rounded-lg bg-gold px-6 py-3 text-sm font-semibold text-white transition hover:bg-gold-100"
-                    >
-                      Apply Now
-                    </button>
+                    <div className="flex shrink-0 flex-row-reverse items-center justify-between gap-3 md:flex-col md:items-end">
+                      <button
+                        type="button"
+                        onClick={() => openApplication(job)}
+                        className="group/apply flex items-center gap-2 rounded-full bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-gold"
+                      >
+                        Apply Now
+                        <ArrowRight
+                          size={16}
+                          className="transition-transform group-hover/apply:translate-x-1"
+                          aria-hidden="true"
+                        />
+                      </button>
+                      {deadline && (
+                        <span className="flex items-center gap-1.5 text-xs font-medium text-slate-500">
+                          <CalendarDays size={14} className="text-gold" aria-hidden="true" />
+                          Apply by {deadline}
+                        </span>
+                      )}
+                    </div>
                   </div>
+
                   {description && (
                     <button
                       type="button"
-                      aria-label={`${descriptionExpanded ? "Hide" : "Show"} description for ${jobTitle(job)}`}
                       aria-expanded={descriptionExpanded}
                       aria-controls={`job-description-${job.id}`}
                       onClick={() =>
@@ -316,10 +341,11 @@ export default function Careers() {
                           return next;
                         })
                       }
-                      className="absolute bottom-4 right-5 flex size-9 items-center justify-center rounded-full border border-gold/40 text-gold transition hover:bg-gold hover:text-white md:right-6"
+                      className="mt-3 flex items-center gap-1 text-sm font-semibold text-gold transition hover:text-gold-100 sm:ml-16"
                     >
+                      {descriptionExpanded ? "Show less" : "Read more"}
                       <ChevronDown
-                        size={19}
+                        size={16}
                         className={`transition-transform ${descriptionExpanded ? "rotate-180" : ""}`}
                         aria-hidden="true"
                       />

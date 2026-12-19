@@ -1,16 +1,13 @@
 import { useState } from "react";
 import {
   ArrowRight,
-  ArrowUpRight,
-  BadgeCheck,
   Car,
-  Clock3,
+  Eye,
+  Quote,
   Handshake,
   IndianRupee,
   MapPin,
   MessagesSquare,
-  Navigation,
-  Phone,
   ShieldCheck,
   TrendingUp,
   Wallet,
@@ -18,6 +15,7 @@ import {
 
 import Header from "../../components/header";
 import EnquiryModal from "../../components/enquiry/components/enquiry-modal";
+import OfficeLocations from "../../components/office-locations";
 import { aboutPageData } from "@/data/about";
 import { contactPageData } from "@/data/contact";
 
@@ -32,10 +30,7 @@ const highlightIcons = [MessagesSquare, IndianRupee, Handshake, MapPin];
 
 export default function About() {
   const [enquiryOpen, setEnquiryOpen] = useState(false);
-  const [activeOffice, setActiveOffice] = useState(0);
-  const { hero, legacy, difference, locations } = aboutPageData;
-  const offices = contactPageData.offices;
-  const office = offices[activeOffice];
+  const { hero, legacy, story, vision, difference, locations } = aboutPageData;
   const [firstFeature, ...otherFeatures] = difference.features;
   const FirstIcon = featureIcons[firstFeature.type];
 
@@ -44,17 +39,20 @@ export default function About() {
       <Header />
 
       {/* ───────── Hero ───────── */}
-      <section className="relative overflow-hidden bg-slate-950 px-5 pb-28 pt-36 text-center sm:px-8 md:pb-56 md:pt-44">
-        {/* Mobile-only background photo */}
-        <img
-          src={hero.mobileImage}
-          alt=""
-          aria-hidden="true"
-          className="absolute inset-0 size-full object-cover opacity-40 md:hidden"
-        />
+      <section className="relative overflow-hidden bg-slate-950 px-5 pb-28 pt-36 text-center sm:px-8 md:pb-36 md:pt-44">
+        {/* Background photo: portrait crop on mobile, wide crop from md up */}
+        <picture>
+          <source media="(min-width: 768px)" srcSet={hero.desktopImage} />
+          <img
+            src={hero.mobileImage}
+            alt={hero.imageAlt}
+            fetchPriority="high"
+            className="absolute inset-0 size-full object-cover opacity-60 md:opacity-75"
+          />
+        </picture>
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-b from-slate-950/80 via-slate-950/60 to-slate-950 md:hidden"
+          className="absolute inset-0 bg-gradient-to-b from-slate-950/65 via-slate-950/45 to-slate-950/90 md:from-slate-950/55 md:via-slate-950/35 md:to-slate-950/70"
         />
         <div
           aria-hidden="true"
@@ -99,18 +97,9 @@ export default function About() {
       </section>
 
       {/* Overlapping image + highlights bar */}
-      <section className="relative z-10 mx-auto -mt-16 w-full max-w-[1440px] px-5 sm:px-8 md:-mt-40">
-        {/* Desktop-only overlapping photo (mobile shows it inside the hero) */}
-        <div className="relative hidden overflow-hidden rounded-[2rem] shadow-[0_40px_80px_-30px_rgba(15,23,42,0.55)] md:block">
-          <img
-            src={hero.desktopImage}
-            alt={hero.imageAlt}
-            className="aspect-[16/7] w-full object-cover"
-          />
-          <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-slate-950/70 to-transparent" />
-        </div>
+      <section className="relative z-10 mx-auto -mt-16 w-full max-w-[1440px] px-5 sm:px-8">
 
-        <ul className="relative mx-auto grid w-full max-w-6xl grid-cols-2 gap-px overflow-hidden rounded-2xl border border-slate-200 bg-slate-200 shadow-[0_25px_50px_-30px_rgba(15,23,42,0.45)] md:-mt-14 md:w-[calc(100%-3rem)] lg:grid-cols-4">
+        <ul className="relative mx-auto grid w-full max-w-6xl grid-cols-2 gap-px overflow-hidden rounded-2xl border border-slate-200 bg-slate-200 shadow-[0_25px_50px_-30px_rgba(15,23,42,0.45)] md:w-[calc(100%-3rem)] lg:grid-cols-4">
           {legacy.highlights.map((item, i) => {
             const Icon = highlightIcons[i];
             return (
@@ -130,61 +119,105 @@ export default function About() {
         </ul>
       </section>
 
-      {/* ───────── Legacy & Vision ───────── */}
-      <section className="mx-auto w-full max-w-[1440px] px-5 py-16 sm:px-8 md:py-28">
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-5">
-            <div className="lg:sticky lg:top-32">
-              <div className="flex items-center gap-3">
-                <span className="h-[2px] w-10 bg-gold" />
-                <span className="text-xs font-bold uppercase tracking-[3px] text-gold">
-                  {legacy.eyebrow}
+      {/* ───────── Who We Are ───────── */}
+      <section className="mx-auto w-full max-w-[1440px] px-5 py-16 sm:px-8 md:py-24">
+        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[3px] text-gold">
+              <span className="h-[2px] w-10 bg-gold" />
+              {story.eyebrow}
+            </p>
+            <h2 className="mt-4 text-3xl font-bold leading-tight text-slate-950 md:text-5xl">
+              {story.titleBeforeHighlight}{" "}
+              <span className="text-gold">{story.titleHighlight}</span>
+            </h2>
+
+            <figure className="relative mt-8 rounded-2xl border-l-4 border-gold bg-[#F7F0DE]/60 py-6 pl-14 pr-6">
+              <Quote
+                size={28}
+                aria-hidden="true"
+                className="absolute left-4 top-6 text-gold/60"
+              />
+              <blockquote className="text-base font-medium italic leading-7 text-slate-800 md:text-lg md:leading-8">
+                {story.quote}
+              </blockquote>
+              <figcaption className="mt-3 text-xs font-semibold uppercase tracking-widest text-gold">
+                Team SS Prime Infra
+              </figcaption>
+            </figure>
+
+            {story.paragraphs.map((paragraph) => (
+              <p
+                key={paragraph}
+                className="mt-6 text-sm leading-7 text-slate-600 md:text-base md:leading-8"
+              >
+                {paragraph}
+              </p>
+            ))}
+          </div>
+
+          <div className="relative">
+            <div className="overflow-hidden rounded-[2rem] shadow-[0_40px_80px_-30px_rgba(15,23,42,0.45)]">
+              <img
+                src={story.image}
+                alt={story.imageAlt}
+                loading="lazy"
+                className="aspect-[4/3] w-full object-cover"
+              />
+            </div>
+            <div className="absolute -bottom-6 left-6 right-6 flex items-center gap-4 rounded-2xl bg-white p-5 shadow-xl sm:left-auto sm:right-8 sm:max-w-xs">
+              <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-[#F7F0DE] text-gold">
+                <ShieldCheck size={22} aria-hidden="true" />
+              </span>
+              <div>
+                <p className="text-sm font-bold text-slate-950">
+                  {legacy.badge.title}
+                </p>
+                <p className="mt-1 text-xs text-slate-500">
+                  {legacy.badge.description}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ───────── Our Vision ───────── */}
+      <section className="relative overflow-hidden bg-slate-950 px-5 py-16 text-white sm:px-8 md:py-24">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(211,178,103,0.18),transparent_60%)]"
+        />
+        <div className="relative mx-auto w-full max-w-[1440px]">
+          <div className="mx-auto max-w-4xl text-center">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#D3B267]/30 bg-[#D3B267]/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[3px] text-[#D3B267]">
+              <Eye size={14} aria-hidden="true" />
+              {vision.eyebrow}
+            </span>
+            <p className="mt-6 text-2xl font-semibold leading-snug md:text-4xl md:leading-tight">
+              {vision.statementBeforeHighlight}{" "}
+              <span className="bg-gradient-to-r from-[#F3DFA6] via-[#D3B267] to-[#B68D37] bg-clip-text text-transparent">
+                {vision.statementHighlight}
+              </span>
+            </p>
+          </div>
+
+          <ul className="mt-12 grid gap-5 md:mt-16 md:grid-cols-3">
+            {vision.pillars.map((pillar, i) => (
+              <li
+                key={pillar.title}
+                className="rounded-2xl border border-white/10 bg-white/5 p-7 transition hover:border-[#D3B267]/40 hover:bg-white/[0.07]"
+              >
+                <span className="text-4xl font-bold text-[#D3B267]/40">
+                  {String(i + 1).padStart(2, "0")}
                 </span>
-              </div>
-              <h2 className="mt-5 text-3xl font-bold leading-tight text-slate-900 md:text-5xl">
-                {legacy.titleBeforeHighlight}{" "}
-                <span className="italic text-gold">{legacy.titleHighlight}</span>
-              </h2>
-            </div>
-          </div>
-
-          <div className="lg:col-span-7">
-            <p className="text-lg leading-8 text-slate-700 md:text-2xl md:leading-10">
-              At{" "}
-              <strong className="font-semibold text-slate-900">
-                SS Prime Infra
-              </strong>
-              , {legacy.paragraphs[0]}
-            </p>
-            <p className="mt-6 leading-7 text-slate-600 md:text-base md:leading-8">
-              {legacy.paragraphs[1]}
-            </p>
-
-            <div className="mt-10 grid gap-5 sm:grid-cols-5">
-              <div className="overflow-hidden rounded-2xl sm:col-span-3">
-                <img
-                  src={legacy.image}
-                  alt={legacy.imageAlt}
-                  className="h-full min-h-56 w-full object-cover"
-                  loading="lazy"
-                />
-              </div>
-              <div className="flex flex-col justify-between rounded-2xl bg-gradient-to-br from-[#D3B267] to-[#9a7229] p-6 text-white sm:col-span-2">
-                <BadgeCheck size={36} aria-hidden="true" />
-                <div className="mt-8">
-                  <h3 className="text-xl font-bold leading-snug">
-                    {legacy.badge.title}
-                  </h3>
-                  <p className="mt-2 text-sm text-white/85">
-                    {legacy.badge.description}
-                  </p>
-                  <p className="mt-5 border-t border-white/25 pt-4 text-xs font-bold uppercase tracking-[2px] text-white/90">
-                    {legacy.badge.tagline}
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
+                <h3 className="mt-4 text-lg font-semibold">{pillar.title}</h3>
+                <p className="mt-2 text-sm leading-7 text-slate-300">
+                  {pillar.description}
+                </p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -274,93 +307,7 @@ export default function About() {
           </p>
         </div>
 
-        <div
-          role="tablist"
-          aria-label="Office locations"
-          className="mx-auto mb-8 flex w-fit gap-1 rounded-full border border-slate-200 bg-white p-1.5"
-        >
-          {offices.map((o, i) => (
-            <button
-              key={o.name}
-              type="button"
-              role="tab"
-              aria-selected={activeOffice === i}
-              onClick={() => setActiveOffice(i)}
-              className={`rounded-full px-5 py-2.5 text-sm font-semibold transition md:px-7 ${
-                activeOffice === i
-                  ? "bg-slate-950 text-white"
-                  : "text-slate-600 hover:text-slate-900"
-              }`}
-            >
-              {o.name.replace(" Office", "")}
-            </button>
-          ))}
-        </div>
-
-        <div
-          role="tabpanel"
-          className="grid overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_30px_70px_-40px_rgba(15,23,42,0.45)] lg:grid-cols-5"
-        >
-          <iframe
-            key={office.name}
-            title={`${office.name} location map`}
-            src={`https://maps.google.com/maps?q=${encodeURIComponent(
-              office.address,
-            )}&z=15&output=embed`}
-            className="h-72 w-full border-0 md:h-96 lg:col-span-3 lg:h-full lg:min-h-[440px]"
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            allowFullScreen
-          />
-
-          <div className="flex flex-col p-7 md:p-10 lg:col-span-2">
-            <span className="w-fit rounded-full bg-[#F7F0DE] px-3 py-1 text-xs font-bold uppercase tracking-[2px] text-gold">
-              {office.eyebrow}
-            </span>
-            <h3 className="mt-4 text-3xl font-bold text-slate-900">
-              {office.name}
-            </h3>
-
-            <dl className="mt-8 space-y-6 text-sm">
-              <div className="flex gap-4">
-                <MapPin size={20} className="mt-0.5 shrink-0 text-gold" aria-hidden="true" />
-                <div>
-                  <dt className="font-semibold text-slate-900">Address</dt>
-                  <dd className="mt-1 leading-6 text-slate-600">{office.address}</dd>
-                </div>
-              </div>
-              <div className="flex gap-4">
-                <Phone size={20} className="mt-0.5 shrink-0 text-gold" aria-hidden="true" />
-                <div>
-                  <dt className="font-semibold text-slate-900">Phone</dt>
-                  <dd className="mt-1">
-                    <a href={office.phoneHref} className="text-slate-600 transition hover:text-gold">
-                      {office.phone}
-                    </a>
-                  </dd>
-                </div>
-              </div>
-              <div className="flex gap-4">
-                <Clock3 size={20} className="mt-0.5 shrink-0 text-gold" aria-hidden="true" />
-                <div>
-                  <dt className="font-semibold text-slate-900">Hours</dt>
-                  <dd className="mt-1 text-slate-600">{office.hours}</dd>
-                </div>
-              </div>
-            </dl>
-
-            <a
-              href={office.directions}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group mt-auto inline-flex w-fit items-center gap-2 rounded-full bg-slate-950 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-gold max-lg:mt-8 lg:mt-10"
-            >
-              <Navigation size={16} aria-hidden="true" />
-              Get {office.name.replace(" Office", "")} Directions
-              <ArrowUpRight size={16} className="transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            </a>
-          </div>
-        </div>
+        <OfficeLocations />
       </section>
 
       {/* ───────── CTA ───────── */}

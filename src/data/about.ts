@@ -11,27 +11,52 @@ export const aboutPageData = {
     consultationLabel: "Schedule Consultation",
   },
   legacy: {
-    eyebrow: "Our Legacy & Vision",
-    titleBeforeHighlight: "Transforming Real Estate Decisions with",
-    titleHighlight: "Integrity & Clarity.",
-    paragraphs: [
-      "we understand that purchasing a property is one of the most important decisions of your life. Our mission is to eliminate market confusion by offering personalized consultation, market research, and seamless transactions.",
-      "Operating with established offices in both Gurgaon (NCR) and Pune (Western India), our dedicated team of real estate advisors seamlessly connects buyers with top-tier residential projects, commercial hubs, and high-return investment assets.",
-    ],
     highlights: [
       "Transparent Consultation",
       "Direct Developer Rates",
       "End-to-End Handholding",
       "2 Key City Footprints",
     ],
-    image:
-      "https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&q=80&w=1200",
-    imageAlt: "SS Prime Infra Office & Properties",
     badge: {
       title: "100% Legal & RERA Approved",
       description: "Verified titles and zero hidden terms.",
       tagline: "Trusted Property Consultants",
     },
+  },
+  story: {
+    eyebrow: "Who We Are",
+    titleBeforeHighlight: "Your Trusted Partner in",
+    titleHighlight: "Real Estate.",
+    quote:
+      "Buying a home is not just a transaction. It is one of the biggest decisions of your life, and you deserve to make it with complete confidence.",
+    paragraphs: [
+      "At SS Prime Infra, our mission is to remove the confusion from the property market. We offer personalised consultation, honest market research and a seamless buying process, so you always know exactly what you are investing in.",
+      "With established offices in Gurgaon (NCR) and Pune (Western India), our team of real estate advisors connects buyers with top-tier residential projects, commercial hubs and high-return investment assets from India's leading developers.",
+    ],
+    image: "/img/about/about.webp",
+    imageAlt: "SS Prime Infra corporate office reception",
+  },
+  vision: {
+    eyebrow: "Our Vision",
+    statementBeforeHighlight: "To be India's most trusted real estate advisory, where every family and investor buys with",
+    statementHighlight: "clarity, confidence and complete transparency.",
+    pillars: [
+      {
+        title: "Transparency First",
+        description:
+          "Clear pricing, verified documents and honest advice at every step, with no hidden terms.",
+      },
+      {
+        title: "Clients Before Commission",
+        description:
+          "We recommend what is right for your goals and budget, not what is easiest to sell.",
+      },
+      {
+        title: "Growing Together",
+        description:
+          "Long-term relationships built on homes that appreciate and investments that grow.",
+      },
+    ],
   },
   difference: {
     eyebrow: "Why Partner With Us",

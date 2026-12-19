@@ -15,8 +15,7 @@ export const contactPageData = {
     titleHighlight: " Perfect Property",
     description:
       "Connect with SS Prime Infra at our corporate offices in Gurgaon and Pune. Our property advisors are ready to welcome you.",
-    image:
-      "https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&q=80&w=1600",
+    image: "/img/about/about.webp",
     consultationLabel: "Schedule Consultation",
   },
   locations: {
