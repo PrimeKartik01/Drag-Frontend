@@ -1,8 +1,9 @@
+import { useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay, Pagination } from "swiper/modules";
+import { Autoplay } from "swiper/modules";
+import type { Swiper as SwiperType } from "swiper";
 
 import "swiper/css";
-import "swiper/css/pagination";
 
 interface Manager {
   name: string;
@@ -47,13 +48,19 @@ function ManagerCard({ name, role, image }: Manager) {
   );
 }
 
+// Repeat the managers so Swiper has enough slides for a seamless loop
+const loopSlides = [...managers, ...managers, ...managers];
+
 export default function OurManagers() {
+  const [swiper, setSwiper] = useState<SwiperType | null>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+
   return (
     <section className="mx-auto w-full max-w-[1440px] px-5 py-6 sm:px-8">
       <div className="mb-10 flex items-center justify-center gap-4 md:mb-14">
         <span className="h-px w-10 bg-gold/40 md:w-20" />
         <span className="rounded-full border border-gold/50 px-5 py-2 text-xs font-bold uppercase tracking-[3px] text-gold md:px-6 md:text-sm">
-          Our Managers
+          Our Founders
         </span>
         <span className="h-px w-10 bg-gold/40 md:w-20" />
       </div>
@@ -66,25 +73,45 @@ export default function OurManagers() {
 
       <div className="our-managers-carousel sm:hidden">
         <Swiper
-          modules={[Autoplay, Pagination]}
+          modules={[Autoplay]}
           slidesPerView={1.1}
           spaceBetween={16}
           centeredSlides
+          // 3 slides are too few for Swiper's loop mode (it started on the last
+          // slide and stopped). Repeating them 3x gives a seamless endless loop.
           loop
+          initialSlide={0}
+          speed={900}
           autoplay={{
             delay: 2500,
             disableOnInteraction: false,
             pauseOnMouseEnter: true,
           }}
-          pagination={{ clickable: true }}
-          className="!pb-10"
+          onSwiper={setSwiper}
+          onSlideChange={(s) => setActiveIndex(s.realIndex % managers.length)}
         >
-          {managers.map((manager) => (
-            <SwiperSlide key={manager.name}>
+          {loopSlides.map((manager, index) => (
+            <SwiperSlide key={`${manager.name}-${index}`}>
               <ManagerCard {...manager} />
             </SwiperSlide>
           ))}
         </Swiper>
+
+        {/* One dot per manager (not per repeated slide) */}
+        <div className="mt-6 flex justify-center gap-2">
+          {managers.map((manager, index) => (
+            <button
+              key={manager.name}
+              type="button"
+              aria-label={`Show ${manager.name}`}
+              aria-current={activeIndex === index}
+              onClick={() => swiper?.slideToLoop(index)}
+              className={`h-2 rounded-full transition-all duration-300 ${
+                activeIndex === index ? "w-6 bg-gold" : "w-2 bg-gold/30"
+              }`}
+            />
+          ))}
+        </div>
       </div>
     </section>
   );

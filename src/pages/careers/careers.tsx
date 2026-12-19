@@ -14,7 +14,6 @@ import {
 import { applyForJob, getJobPosts } from "@/api/api";
 import type { JobPost } from "@/types/job";
 import Header from "../../components/header";
-import image from "@/assets/img/image.png";
 import { Spinner } from "../../../@/index";
 
 function jobTitle(job: JobPost): string {
@@ -154,14 +153,22 @@ export default function Careers() {
     <main className="min-h-screen bg-[#FFFDF9]">
       <Header />
 
-      <section className="relative flex h-[420px] items-end overflow-hidden md:h-[480px]">
-        <img
-          src={image}
-          alt=""
-          aria-hidden="true"
-          className="absolute inset-0 size-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/75 to-slate-950/25" />
+      {/* Mobile height follows the portrait image so its "JOIN US" badge isn't cropped */}
+      <section className="relative flex aspect-[1563/2292] max-h-[720px] w-full items-end overflow-hidden md:aspect-auto md:h-[520px] md:max-h-none">
+        <picture>
+          <source
+            media="(max-width: 767px)"
+            srcSet="/img/career/career_page_mobile_1.webp"
+          />
+          <img
+            src="/img/career/career_page_1.webp"
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 size-full object-cover object-[center_40%] md:object-[center_65%]"
+          />
+        </picture>
+        {/* Images are already darkened; only shade behind the text (bottom on mobile, left on desktop) */}
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent md:bg-gradient-to-r md:from-slate-950/85 md:via-slate-950/30 md:to-transparent" />
         <div className="relative mx-auto w-full max-w-[1440px] px-5 pb-14 md:px-8 md:pb-16">
           <p className="text-xs font-bold uppercase tracking-[3px] text-[#D3B267]">
             Careers at SS Prime

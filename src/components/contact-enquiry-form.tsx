@@ -125,12 +125,19 @@ export default function ContactEnquiryForm() {
   return (
     <section className="bg-[#FFFDF9]">
       <div className="relative mx-auto w-full max-w-[1700px] overflow-hidden bg-[#FFFDF9] md:min-h-[650px]">
+        {/* Mobile background: full width, anchored to the bottom so the city shows below the form */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-[#F9F7F1] bg-[length:100%_auto] bg-bottom bg-no-repeat md:hidden"
+          style={{ backgroundImage: `url("${consultation.mobileBackgroundImage}")` }}
+        />
+        {/* Desktop background */}
         <div
           aria-hidden="true"
           className="absolute inset-0 hidden bg-cover bg-center md:block"
           style={{ backgroundImage: `url("${consultation.backgroundImage}")` }}
         />
-        <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col px-5 py-7 md:min-h-[650px]">
+        <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col px-5 pb-48 pt-7 md:min-h-[650px] md:py-7">
           <div className="max-w-xl">
             <div className="flex items-center gap-3 mb-3">
               <span className="h-[2px] w-8 bg-[#C59B27]" />

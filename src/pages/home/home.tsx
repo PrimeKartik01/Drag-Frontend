@@ -105,7 +105,7 @@ function Home() {
     <main className="mx-auto w-full max-w-[1522px]">
       <Header />
       {/* Hero Section */}
-      <section className="relative isolate flex h-[32rem] items-center overflow-hidden md:aspect-[1879/834] md:h-auto  inset-0 bg-black/60">
+      <section className="relative isolate flex h-[32rem] items-center overflow-hidden md:h-screen">
         <Swiper
           modules={[Autoplay, EffectFade]}
           autoplay={{ delay: 5000, disableOnInteraction: false }}
@@ -128,7 +128,7 @@ function Home() {
             </SwiperSlide>
           ))}
         </Swiper>
-        <div className="absolute inset-0 bg-black/10" />
+        <div className="absolute inset-0 bg-black/50" />
 
         <ProjectSearch
           projects={projects}

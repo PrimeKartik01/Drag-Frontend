@@ -9,6 +9,9 @@ const Projects = lazy(() => import("./pages/projects/projects"));
 const Contact = lazy(() => import("./pages/contact/contact"));
 const About = lazy(() => import("./pages/about/about"));
 const Careers = lazy(() => import("./pages/careers/careers"));
+const PrivacyPolicy = lazy(
+  () => import("./pages/privacy-policy/privacy-policy"),
+);
 
 // Lazy loaded component
 const ProjectDetails = lazy(() =>
@@ -32,6 +35,7 @@ function App() {
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/careers" element={<Careers />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/projects/:slug" element={<ProjectDetails />} />
           <Route path="/projects" element={<Projects />} />
         </Routes>

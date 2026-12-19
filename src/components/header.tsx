@@ -66,7 +66,7 @@ function Header() {
       className={`fixed left-0 top-0 z-50 mx-auto w-full left-1/2 -translate-x-1/2 px-3 pt-2 md:px-6 max-w-[1522px] transition-all duration-300`}
     >
       <div
-        className={`flex h-20 w-full items-center justify-between md:px-10 md:py-4 rounded-3xl  ${
+        className={`flex h-20 w-full items-center justify-between md:px-10 md:py-4 rounded-3xl bg-gray-800/40 shadow-lg backdrop-blur-sm  ${
           scrolled
             ? "bg-gray-800/80 shadow-lg backdrop-blur-md"
             : ""

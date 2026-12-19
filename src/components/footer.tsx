@@ -1,11 +1,5 @@
 import { useEffect, useState } from "react";
-import {
-  Camera,
-  Mail,
-  MapPin,
-  Phone,
-  Play,
-} from "lucide-react";
+import { Camera, Mail, MapPin, Phone, Play } from "lucide-react";
 import { Link } from "react-router-dom";
 
 import { getProjects } from "@/api/api";
@@ -61,10 +55,7 @@ export default function Footer() {
       <div className="mx-auto w-full max-w-[1440px] px-5 py-12 sm:px-8 lg:py-16">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
           <div className="border-slate-700 pr-5 text-sm xl:border-r">
-            <Link
-              to="/"
-              className="flex items-center justify-center md:justify-start"
-            >
+            <Link to="/" className="flex items-center justify-start">
               <img
                 src={mobileLogo}
                 alt="SS Prime Infra"
@@ -78,9 +69,9 @@ export default function Footer() {
               Gurgaon RERA: RC/HARERA/GGM/3022/2617/2024/735
             </p>
             <p className="mt-3 leading-7">
-              Helping you find premium residential properties across Pune & Gurgaon.
-              Discover luxury apartments, investment opportunities and dream
-              homes from India&apos;s leading developers.
+              Helping you find premium residential properties across Pune &
+              Gurgaon. Discover luxury apartments, investment opportunities and
+              dream homes from India&apos;s leading developers.
             </p>
 
             <div aria-hidden="true" className="mt-7 flex gap-4">
@@ -196,8 +187,8 @@ export default function Footer() {
                     rel="noopener noreferrer"
                     className="transition hover:text-amber-500"
                   >
-                    Office No. 410, ICON Towers, Survey Number 83/1, Near Kasturi
-                    Chowk, Wakad, Pune, Maharashtra 411057
+                    Office No. 6, 6th Floor (B Wing) City Vista, Kharadi –
+                    Fountain Road Ashoka Nagar, Pune – 411014
                   </a>
                 </div>
               </div>
@@ -235,14 +226,12 @@ export default function Footer() {
           <p className="text-sm text-slate-500">
             © {new Date().getFullYear()} SS Prime Infra. All Rights Reserved.
           </p>
-          <a
-            href="https://ssprimeinfra.com/privacy-policy.html"
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            to="/privacy-policy"
             className="text-sm transition hover:text-amber-500"
           >
             Privacy Policy
-          </a>
+          </Link>
         </div>
       </div>
     </footer>

@@ -60,7 +60,8 @@ export const contactPageData = {
     ],
   },
   consultation: {
-    backgroundImage: "https://ssprimeinfra.com/img/form/form.png",
+    backgroundImage: "/img/form/form.png",
+    mobileBackgroundImage: "/img/form/mobile_form.jpeg",
     eyebrow: "Contact Our Experts",
     titleBeforeHighlight: "Looking For",
     titleHighlight: "Dream Property",
