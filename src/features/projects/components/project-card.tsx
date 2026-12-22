@@ -6,9 +6,6 @@ import { Link } from "react-router-dom";
 // Project Interface
 import type { Project } from "@/types/project";
 
-// Icons
-import { MapPin, BedDouble, LandPlot, IndianRupee } from "@/assets/icons/icons";
-
 // Shadcn Ui Component
 import { Spinner } from "../../../../@/index";
 
