@@ -152,7 +152,7 @@ function Home() {
     <main className="mx-auto w-full max-w-[1522px]">
       <Header />
       {/* Hero Section */}
-      <section className="relative isolate flex h-[32rem] items-center overflow-hidden md:h-screen">
+      <section className="relative isolate flex h-[29rem] items-center overflow-hidden md:h-screen">
         <Swiper
           modules={[Autoplay, EffectFade]}
           autoplay={{ delay: 5000, disableOnInteraction: false }}
