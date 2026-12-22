@@ -44,10 +44,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
             className="object-cover h-full w-full rounded-xl"
           />
 
-          <div className="flex justify-between w-full absolute top-3 px-3">
-            <p className=" text-black text-white rounded-lg px-3 py-1 text-sm font-medium bg-transparent backdrop-blur-lg border border-0.5 border-gray-300 ">
-              {project.property_category?.name}
-            </p>
+          <div className="flex justify-end w-full absolute top-3 px-3">
             <button
               type="button"
               onClick={() => setEnquiryOpen(true)}
@@ -58,25 +55,18 @@ export function ProjectCard({ project }: ProjectCardProps) {
           </div>
         </div>
 
-        <div className="px-3 md:px-4 pt-4">
-          <h2 className="font-bold text-sm uppercase text-gold">
+        <div className="px-2 pt-4">
+          <h2 className="font-bold text-sm uppercase text-gold border-b pb-2 border-gray-300">
             {project.name}
           </h2>
 
-          <div className="flex items-center justify-start w-full gap-1 mt-1 text-xs font-semibold text-slate-900">
-            <MapPin className="size-3 w-max" strokeWidth={2.5} />
-            <p className="w-max uppercase">{project.city?.name}</p>
-          </div>
-
-          <div className="flex justify-between text-xs border-gray-300 pt-2 mt-2 font-semibold text-slate-900">
-            <div className="flex items-center justify-start gap-3 w-max border-gray-300 ">
-              <BedDouble className="size-3 w-max" />
-              <p>{project.bhk}</p>
+          <div className="flex items-center justify-between w-full gap-1 mt-1 text-xs font-semibold text-slate-900 pt-2">
+            <div className="flex items-center justify-start gap-3 w-max border border-gold-100 px-4 py-1 rounded-lg">
+              <p className="text-gold-100">{project.property_category?.name}</p>
             </div>
-
-            <div className="flex items-center justify-self-start  gap-3 w-max ">
-              <LandPlot className="size-3 w-max" />
-              <p>{project.area} SQ.FT</p>
+            <div className="flex items-center gap-1">
+              <MapPin className="size-3 w-max" strokeWidth={2.5} />
+              <p className="w-max uppercase">{project.city?.name}</p>
             </div>
           </div>
 
