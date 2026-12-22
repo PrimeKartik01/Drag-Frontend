@@ -174,7 +174,7 @@ function Home() {
               </picture>
               <div className="absolute inset-0 bg-black/50" />
               {banner.title && (
-                <div className="absolute inset-x-0 top-0 bottom-44 flex translate-y-4 flex-col items-center justify-center px-5 pt-16 text-center text-white opacity-0 transition duration-700 in-[.swiper-slide-active]:translate-y-0 in-[.swiper-slide-active]:opacity-100 in-[.swiper-slide-active]:delay-500 md:bottom-48">
+                <div className="absolute inset-x-0 top-0 bottom-10 flex translate-y-4 flex-col items-center justify-center px-5 pt-16 text-center text-white opacity-0 transition duration-700 in-[.swiper-slide-active]:translate-y-0 in-[.swiper-slide-active]:opacity-100 in-[.swiper-slide-active]:delay-500 md:bottom-48">
                   {banner.eyebrow && (
                     <p className="flex items-center gap-3 text-[0.7rem] font-semibold uppercase tracking-[0.3em] text-gold-200 md:text-sm">
                       <span className="h-px w-6 bg-gold-200 md:w-10" />
@@ -188,11 +188,6 @@ function Home() {
                       {banner.title.highlight}
                     </span>
                   </h2>
-                  {banner.subtitle && (
-                    <p className="mt-3 max-w-xl text-sm text-white/85 md:mt-5 md:text-lg">
-                      {banner.subtitle}
-                    </p>
-                  )}
                 </div>
               )}
             </SwiperSlide>
