@@ -9,6 +9,7 @@ import {
   Phone,
   PhoneCall,
   BriefcaseBusiness,
+  Newspaper,
 } from "lucide-react";
 import { useLocation } from "react-router-dom";
 import { contactPageData } from "@/data/contact";
@@ -45,6 +46,7 @@ function Header() {
   const navLinks = [
     { label: "Home", href: "/" },
     { label: "Projects", href: "/projects" },
+    { label: "Blogs", href: "/blogs" },
     { label: "About", href: "/about" },
     { label: "Contact", href: "/contact" },
     { label: "Careers", href: "/careers" },
@@ -53,6 +55,7 @@ function Header() {
   const mobileIcons: Record<string, typeof Home> = {
     Home,
     Projects: Building2,
+    Blogs: Newspaper,
     About: Info,
     Contact: PhoneCall,
     Careers: BriefcaseBusiness,

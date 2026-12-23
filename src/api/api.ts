@@ -2,10 +2,23 @@ import api from "./axios";
 
 import type { Project, ProjectsResponse } from "@/types/project";
 import type { CandidateApplication, JobPost, JobPostsResponse } from "@/types/job";
+import type { Blog, BlogPageResponse } from "@/types/blog";
 
 export const getProjects = async (): Promise<ProjectsResponse> => {
   const response = await api.get<ProjectsResponse>("/projects");
   return response.data;
+};
+
+export const getBlogs = async (page = 1): Promise<BlogPageResponse> => {
+  const response = await api.get<BlogPageResponse>("/blogs", {
+    params: { page },
+  });
+  return response.data;
+};
+
+export const getBlog = async (slug: string): Promise<Blog> => {
+  const response = await api.get<{ data: Blog }>(`/blogs/${slug}`);
+  return response.data.data;
 };
 
 export const getProject = async (slug: string): Promise<Project> => {
