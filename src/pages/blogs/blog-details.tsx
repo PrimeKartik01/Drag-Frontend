@@ -1,16 +1,159 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { ArrowLeft, CalendarDays, UserRound } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
-import { getBlog } from "@/api/api";
+import { getBlog, getBlogs } from "@/api/api";
 import type { Blog } from "@/types/blog";
 import Header from "../../components/header";
 
-function getPlainText(html: string): string {
+function getSafeLink(href: string | null): string | null {
+  if (!href) return null;
+  if (href.startsWith("#")) return href;
+
+  try {
+    const url = new URL(href, window.location.origin);
+    return ["http:", "https:", "mailto:", "tel:"].includes(url.protocol)
+      ? href
+      : null;
+  } catch {
+    return null;
+  }
+}
+
+function getSafeImageSource(src: string | null): string | null {
+  if (!src) return null;
+
+  try {
+    const url = new URL(src, window.location.origin);
+    return ["http:", "https:"].includes(url.protocol) ? src : null;
+  } catch {
+    return null;
+  }
+}
+
+function renderHtmlNode(node: Node, key: string): ReactNode {
+  if (node.nodeType === Node.TEXT_NODE) return node.textContent;
+  if (!(node instanceof Element)) return null;
+
+  const tag = node.tagName.toLowerCase();
+  const children = Array.from(node.childNodes).map((child, index) =>
+    renderHtmlNode(child, `${key}-${index}`),
+  );
+
+  switch (tag) {
+    case "p":
+      return <p key={key} className="my-4">{children}</p>;
+    case "br":
+      return <br key={key} />;
+    case "strong":
+    case "b":
+      return <strong key={key}>{children}</strong>;
+    case "em":
+    case "i":
+      return <em key={key}>{children}</em>;
+    case "u":
+      return <u key={key}>{children}</u>;
+    case "h1":
+      return (
+        <h1 key={key} className="my-6 text-3xl font-bold text-slate-900">
+          {children}
+        </h1>
+      );
+    case "h2":
+      return (
+        <h2 key={key} className="my-5 text-2xl font-bold text-slate-900">
+          {children}
+        </h2>
+      );
+    case "h3":
+      return (
+        <h3 key={key} className="my-4 text-xl font-semibold text-slate-900">
+          {children}
+        </h3>
+      );
+    case "h4":
+      return (
+        <h4 key={key} className="my-4 text-lg font-semibold text-slate-900">
+          {children}
+        </h4>
+      );
+    case "h5":
+      return (
+        <h5 key={key} className="my-3 text-base font-semibold text-slate-900">
+          {children}
+        </h5>
+      );
+    case "h6":
+      return (
+        <h6 key={key} className="my-3 text-sm font-semibold text-slate-900">
+          {children}
+        </h6>
+      );
+    case "ul":
+      return <ul key={key} className="my-4 list-disc space-y-2 pl-6">{children}</ul>;
+    case "ol":
+      return <ol key={key} className="my-4 list-decimal space-y-2 pl-6">{children}</ol>;
+    case "li":
+      return <li key={key} className="pl-1">{children}</li>;
+    case "blockquote":
+      return (
+        <blockquote
+          key={key}
+          className="my-5 border-l-4 border-gold pl-4 italic text-slate-600"
+        >
+          {children}
+        </blockquote>
+      );
+    case "a": {
+      const href = getSafeLink(node.getAttribute("href"));
+      return href ? (
+        <a
+          key={key}
+          href={href}
+          className="text-gold underline underline-offset-2"
+          rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
+        >
+          {children}
+        </a>
+      ) : (
+        <span key={key}>{children}</span>
+      );
+    }
+    case "img": {
+      const src = getSafeImageSource(node.getAttribute("src"));
+      return src ? (
+        <img
+          key={key}
+          src={src}
+          alt={node.getAttribute("alt") ?? ""}
+          loading="lazy"
+          className="my-6 h-auto max-w-full rounded-xl"
+        />
+      ) : null;
+    }
+    case "hr":
+      return <hr key={key} className="my-6 border-slate-200" />;
+    case "div":
+    case "span":
+      return tag === "div" ? (
+        <div key={key}>{children}</div>
+      ) : (
+        <span key={key}>{children}</span>
+      );
+    case "script":
+    case "style":
+    case "iframe":
+    case "object":
+    case "embed":
+      return null;
+    default:
+      return children;
+  }
+}
+
+function renderHtml(html: string): ReactNode {
   const parsed = new DOMParser().parseFromString(html, "text/html");
-  return (
-    parsed.body.innerText?.trim() ||
-    parsed.body.textContent?.replace(/\s+/g, " ").trim() ||
-    ""
+  return Array.from(parsed.body.childNodes).map((node, index) =>
+    renderHtmlNode(node, `content-${index}`),
   );
 }
 
@@ -53,6 +196,10 @@ export default function BlogDetails() {
     blog: Blog | null;
     error: string;
   } | null>(null);
+  const [recentData, setRecentData] = useState<{
+    slug: string;
+    blogs: Blog[];
+  } | null>(null);
 
   useEffect(() => {
     if (!slug) return;
@@ -79,6 +226,32 @@ export default function BlogDetails() {
     };
   }, [slug]);
 
+  useEffect(() => {
+    if (!slug) return;
+
+    let active = true;
+
+    getBlogs(1)
+      .then((response) => {
+        if (active) {
+          setRecentData({
+            slug,
+            blogs: response.data
+              .filter((recentBlog) => recentBlog.slug !== slug)
+              .slice(0, 4),
+          });
+        }
+      })
+      .catch((fetchError: unknown) => {
+        console.error("Error fetching recent blogs:", fetchError);
+        if (active) setRecentData({ slug, blogs: [] });
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [slug]);
+
   const currentData =
     slug && loadedData?.slug === slug ? loadedData : null;
   const loading = Boolean(slug) && !currentData;
@@ -86,6 +259,8 @@ export default function BlogDetails() {
   const error = slug
     ? currentData?.error ?? ""
     : "Blog not found.";
+  const recentBlogs =
+    slug && recentData?.slug === slug ? recentData.blogs : [];
 
   if (loading) return <BlogDetailsLoading />;
 
@@ -109,84 +284,169 @@ export default function BlogDetails() {
     );
   }
 
-  const excerpt = getPlainText(blog.excerpt);
-  const content = getPlainText(blog.content);
   const publishedDate = formatPublishedDate(blog.published_at);
 
   return (
     <main className="min-h-screen bg-[#FFFDF9]">
       <Header />
-      <article className="mx-auto max-w-5xl px-4 pb-16 pt-32 sm:px-6 md:pt-36">
-        <Link
-          to="/blogs"
-          className="inline-flex items-center gap-2 text-sm font-semibold text-slate-500 transition hover:text-gold-100"
+      {blog.featured_image && (
+        <section
+          aria-label="Blog cover"
+          className="relative isolate h-[360px] w-full overflow-hidden bg-slate-900 sm:h-[440px] lg:h-[520px]"
         >
-          <ArrowLeft size={16} />
-          All Blogs
-        </Link>
-
-        <header className="mt-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-gold">
-            SS Prime Journal
-          </p>
-          <h1 className="mt-3 text-3xl font-bold leading-tight text-slate-900 sm:text-4xl md:text-5xl">
-            {blog.title}
-          </h1>
-          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-500">
-            {publishedDate && (
-              <span className="inline-flex items-center gap-2">
-                <CalendarDays className="size-4 text-gold" />
-                {publishedDate}
-              </span>
-            )}
-            {blog.author && (
-              <span className="inline-flex items-center gap-2">
-                <UserRound className="size-4 text-gold" />
-                {blog.author}
-              </span>
-            )}
-          </div>
-        </header>
-
-        {blog.featured_image && (
           <img
             src={blog.featured_image}
-            alt={blog.title}
+            alt=""
             fetchPriority="high"
-            className="mt-8 aspect-[16/8] w-full rounded-2xl bg-slate-100 object-cover shadow-md"
+            className="size-full object-cover object-center"
           />
-        )}
-
-        <div className="mx-auto mt-8 max-w-3xl">
-          {excerpt && (
-            <section aria-labelledby="blog-summary">
-              <h2
-                id="blog-summary"
-                className="text-lg font-semibold text-slate-900"
-              >
-                Short Description
-              </h2>
-              <p className="mt-3 whitespace-pre-line text-base leading-7 text-slate-600">
-                {excerpt}
-              </p>
-            </section>
-          )}
-
-          {content && (
-            <section
-              aria-labelledby="blog-content"
-              className={excerpt ? "mt-8" : ""}
-            >
-              <h2
-                id="blog-content"
-                className="text-lg font-semibold text-slate-900"
-              >
-                Article
-              </h2>
-              <div className="mt-3 whitespace-pre-line text-base leading-8 text-slate-700">
-                {content}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/20"
+          />
+          <div className="absolute inset-x-0 bottom-0 mx-auto max-w-7xl px-4 pb-9 sm:px-6 sm:pb-12">
+            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold-200">
+              SS Prime Journal
+            </p>
+            <h1 className="mt-3 max-w-4xl text-3xl font-bold leading-tight text-white sm:text-4xl md:text-5xl">
+              {blog.title}
+            </h1>
+            {(publishedDate || blog.author) && (
+              <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-white/85">
+                {publishedDate && (
+                  <span className="inline-flex items-center gap-2">
+                    <CalendarDays className="size-4 text-gold-200" />
+                    {publishedDate}
+                  </span>
+                )}
+                {blog.author && (
+                  <span className="inline-flex items-center gap-2">
+                    <UserRound className="size-4 text-gold-200" />
+                    {blog.author}
+                  </span>
+                )}
               </div>
-            </section>
+            )}
+          </div>
+        </section>
+      )}
+      <article className="mx-auto max-w-7xl px-4 pb-16 pt-7 sm:px-6 sm:pt-9">
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-12">
+          <div className="min-w-0">
+            <Link
+              to="/blogs"
+              className="mb-7 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-600 shadow-sm transition hover:border-gold hover:text-gold-100"
+            >
+              <ArrowLeft size={16} />
+              All Blogs
+            </Link>
+
+            {!blog.featured_image && (
+              <header className="mb-8 rounded-2xl bg-slate-900 p-6 text-white sm:p-8">
+                <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold-200">
+                  SS Prime Journal
+                </p>
+                <h1 className="mt-3 text-3xl font-bold leading-tight sm:text-4xl">
+                  {blog.title}
+                </h1>
+                {(publishedDate || blog.author) && (
+                  <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-white/75">
+                    {publishedDate && (
+                      <span className="inline-flex items-center gap-2">
+                        <CalendarDays className="size-4 text-gold-200" />
+                        {publishedDate}
+                      </span>
+                    )}
+                    {blog.author && (
+                      <span className="inline-flex items-center gap-2">
+                        <UserRound className="size-4 text-gold-200" />
+                        {blog.author}
+                      </span>
+                    )}
+                  </div>
+                )}
+              </header>
+            )}
+
+            {blog.excerpt && (
+              <section
+                aria-label="Short description"
+                className="rounded-2xl border border-[#eadcb8] bg-white p-5 shadow-sm sm:p-7"
+              >
+                <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-gold">
+                  At a glance
+                </p>
+                <div className="text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
+                  {renderHtml(blog.excerpt)}
+                </div>
+              </section>
+            )}
+
+            {blog.content && (
+              <section
+                aria-label="Article content"
+                className={`rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8 ${
+                  blog.excerpt ? "mt-6" : ""
+                }`}
+              >
+                <div className="text-base leading-8 text-slate-700 sm:text-[17px] sm:leading-9">
+                  {renderHtml(blog.content)}
+                </div>
+              </section>
+            )}
+          </div>
+
+          {recentBlogs.length > 0 && (
+            <aside className="h-fit overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm lg:sticky lg:top-28">
+              <div className="border-b border-slate-100 bg-slate-900 px-5 py-4">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-gold-200">
+                  Keep exploring
+                </p>
+                <h2 className="mt-1 text-xl font-bold text-white">
+                  Recent Blogs
+                </h2>
+              </div>
+              <ul className="divide-y divide-slate-100 px-5">
+                {recentBlogs.map((recentBlog) => {
+                  const recentDate = formatPublishedDate(
+                    recentBlog.published_at,
+                  );
+
+                  return (
+                    <li key={recentBlog.id} className="py-4 first:pt-5 last:pb-5">
+                      <Link
+                        to={`/blogs/${recentBlog.slug}`}
+                        className="group flex gap-3"
+                      >
+                        {recentBlog.featured_image ? (
+                          <img
+                            src={recentBlog.featured_image}
+                            alt=""
+                            loading="lazy"
+                            className="size-[76px] shrink-0 rounded-xl bg-slate-100 object-cover transition group-hover:brightness-95"
+                          />
+                        ) : (
+                          <span
+                            aria-hidden="true"
+                            className="size-[76px] shrink-0 rounded-xl bg-gradient-to-br from-slate-200 to-slate-100"
+                          />
+                        )}
+                        <span className="min-w-0 self-center">
+                          {recentDate && (
+                            <span className="block text-xs font-medium text-slate-500">
+                              {recentDate}
+                            </span>
+                          )}
+                          <span className="mt-1 line-clamp-3 block text-sm font-semibold leading-5 text-slate-800 transition group-hover:text-gold">
+                            {recentBlog.title}
+                          </span>
+                        </span>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </aside>
           )}
         </div>
       </article>

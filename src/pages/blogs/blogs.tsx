@@ -77,7 +77,10 @@ function Blogs() {
 
       <section className="relative flex min-h-[400px] items-center justify-center overflow-hidden bg-slate-950 px-5 pt-20 text-center text-white md:min-h-[500px]">
         <img
-          src="/img/projects/projects_banner.webp"
+          src={
+            response?.data[0]?.featured_image ||
+            "/img/projects/projects_banner.webp"
+          }
           alt=""
           fetchPriority="high"
           className="absolute inset-0 size-full object-cover"
