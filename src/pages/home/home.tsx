@@ -20,6 +20,7 @@ import { WhyChooseUs } from "../../components/why-choose-us";
 import ContactEnquiryForm from "../../components/contact-enquiry-form";
 import OurManagers from "../../components/our-managers";
 import BuilderLogoSlider from "../../components/builder-logo-slider";
+import Testimonials from "../../components/testimonials";
 
 type HeroBanner = {
   desktop: string;
@@ -32,21 +33,6 @@ type HeroBanner = {
 };
 
 const heroBanners: HeroBanner[] = [
-  // {
-  //   desktop: "/img/banner_images/sspi_website_banner_1.webp",
-  //   mobile: "/img/banner_images/banner_mobile_images/mobile_banner_1.webp",
-  //   alt: "Build trust, yes we do — Pune and Gurugram",
-  // },
-  // {
-  //   desktop: "/img/banner_images/sspi_website_banner_2.webp",
-  //   mobile: "/img/banner_images/banner_mobile_images/mobile_banner_2.webp",
-  //   alt: "Give your family the space they deserve",
-  // },
-  // {
-  //   desktop: "/img/banner_images/sspi_website_banner_3.webp",
-  //   mobile: "/img/banner_images/banner_mobile_images/mobile_banner_3.webp",
-  //   alt: "Peace, privacy and open skies",
-  // },
   {
     desktop: "/img/banner_images/sspi_website_banner_4.webp",
     mobile: "/img/banner_images/banner_mobile_images/mobile_banner_4.webp",
@@ -275,6 +261,7 @@ function Home() {
         <OurManagers />
         <ContactEnquiryForm />
       </div>
+      <Testimonials />
     </main>
   );
 }

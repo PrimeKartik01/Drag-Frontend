@@ -60,7 +60,7 @@ function renderHtmlNode(node: Node, key: string): ReactNode {
       );
     case "h2":
       return (
-        <h2 key={key} className="my-5 text-2xl font-bold text-slate-900">
+        <h2 key={key} className="text-lg font-bold text-slate-900">
           {children}
         </h2>
       );
@@ -94,6 +94,54 @@ function renderHtmlNode(node: Node, key: string): ReactNode {
       return <ol key={key} className="my-4 list-decimal space-y-2 pl-6">{children}</ol>;
     case "li":
       return <li key={key} className="pl-1">{children}</li>;
+    case "table":
+      return (
+        <div
+          key={key}
+          className=" max-w-full overflow-x-auto rounded-xl border border-slate-200"
+        >
+          <table className="w-full min-w-[600px] border-collapse text-left text-sm">
+            {children}
+          </table>
+        </div>
+      );
+    case "caption":
+      return (
+        <caption key={key} className="px-4 py-3 text-left font-semibold text-slate-800">
+          {children}
+        </caption>
+      );
+    case "thead":
+      return (
+        <thead key={key} className="bg-slate-100 text-slate-900">
+          {children}
+        </thead>
+      );
+    case "tbody":
+      return <tbody key={key} className="divide-y divide-slate-200">{children}</tbody>;
+    case "tfoot":
+      return (
+        <tfoot key={key} className="bg-slate-50 font-medium text-slate-800">
+          {children}
+        </tfoot>
+      );
+    case "tr":
+      return <tr key={key} className="even:bg-slate-50">{children}</tr>;
+    case "th":
+      return (
+        <th
+          key={key}
+          className="border border-slate-200 px-4 font-bold"
+        >
+          {children}
+        </th>
+      );
+    case "td":
+      return (
+        <td key={key} className="border border-slate-200 px-4 align-top">
+          {children}
+        </td>
+      );
     case "blockquote":
       return (
         <blockquote
@@ -287,86 +335,68 @@ export default function BlogDetails() {
   const publishedDate = formatPublishedDate(blog.published_at);
 
   return (
-    <main className="min-h-screen bg-[#FFFDF9]">
+    <main className="bg-[#FFFDF9]">
       <Header />
-      {blog.featured_image && (
-        <section
-          aria-label="Blog cover"
-          className="relative isolate h-[360px] w-full overflow-hidden bg-slate-900 sm:h-[440px] lg:h-[520px]"
-        >
-          <img
-            src={blog.featured_image}
-            alt=""
-            fetchPriority="high"
-            className="size-full object-cover object-center"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/20"
-          />
-          <div className="absolute inset-x-0 bottom-0 mx-auto max-w-7xl px-4 pb-9 sm:px-6 sm:pb-12">
-            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold-200">
-              SS Prime Journal
-            </p>
-            <h1 className="mt-3 max-w-4xl text-3xl font-bold leading-tight text-white sm:text-4xl md:text-5xl">
-              {blog.title}
-            </h1>
-            {(publishedDate || blog.author) && (
-              <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-white/85">
-                {publishedDate && (
-                  <span className="inline-flex items-center gap-2">
-                    <CalendarDays className="size-4 text-gold-200" />
-                    {publishedDate}
-                  </span>
-                )}
-                {blog.author && (
-                  <span className="inline-flex items-center gap-2">
-                    <UserRound className="size-4 text-gold-200" />
-                    {blog.author}
-                  </span>
-                )}
-              </div>
-            )}
-          </div>
-        </section>
-      )}
+      <section
+        aria-label="Blog banner"
+        className="relative min-h-[250px] overflow-hidden bg-slate-950 pt-20 md:min-h-[300px]"
+      >
+        <img
+          src="/img/projects/projects_banner.webp"
+          alt=""
+          fetchPriority="high"
+          className="absolute inset-0 size-full object-cover"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-slate-950/60"
+        />
+        <div className="absolute inset-x-0 bottom-5 z-10 mx-auto max-w-7xl px-4 sm:px-6">
+          <Link
+            to="/blogs"
+            className="group inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/15 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-black/20 backdrop-blur-md transition hover:border-gold hover:bg-gold hover:text-white"
+          >
+            <ArrowLeft className="size-4 transition-transform group-hover:-translate-x-1" />
+            All Blogs
+          </Link>
+        </div>
+      </section>
       <article className="mx-auto max-w-7xl px-4 pb-16 pt-7 sm:px-6 sm:pt-9">
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-12">
           <div className="min-w-0">
-            <Link
-              to="/blogs"
-              className="mb-7 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-600 shadow-sm transition hover:border-gold hover:text-gold-100"
-            >
-              <ArrowLeft size={16} />
-              All Blogs
-            </Link>
-
-            {!blog.featured_image && (
-              <header className="mb-8 rounded-2xl bg-slate-900 p-6 text-white sm:p-8">
-                <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold-200">
-                  SS Prime Journal
-                </p>
-                <h1 className="mt-3 text-3xl font-bold leading-tight sm:text-4xl">
-                  {blog.title}
-                </h1>
-                {(publishedDate || blog.author) && (
-                  <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-white/75">
-                    {publishedDate && (
-                      <span className="inline-flex items-center gap-2">
-                        <CalendarDays className="size-4 text-gold-200" />
-                        {publishedDate}
-                      </span>
-                    )}
-                    {blog.author && (
-                      <span className="inline-flex items-center gap-2">
-                        <UserRound className="size-4 text-gold-200" />
-                        {blog.author}
-                      </span>
-                    )}
-                  </div>
-                )}
-              </header>
+            {blog.featured_image && (
+              <img
+                src={blog.featured_image}
+                alt=""
+                fetchPriority="high"
+                className="mb-8 aspect-[16/8] w-full rounded-2xl object-cover object-center"
+              />
             )}
+
+            <header className="mb-8">
+              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold">
+                SS Prime Journal
+              </p>
+              <h1 className="mt-3 text-xl font-bold leading-tight text-slate-900 sm:text-4xl">
+                {blog.title}
+              </h1>
+              {(publishedDate || blog.author) && (
+                <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-slate-600">
+                  {publishedDate && (
+                    <span className="inline-flex items-center gap-2">
+                      <CalendarDays className="size-4 text-gold" />
+                      {publishedDate}
+                    </span>
+                  )}
+                  {blog.author && (
+                    <span className="inline-flex items-center gap-2">
+                      <UserRound className="size-4 text-gold" />
+                      {blog.author}
+                    </span>
+                  )}
+                </div>
+              )}
+            </header>
 
             {blog.excerpt && (
               <section
@@ -376,7 +406,7 @@ export default function BlogDetails() {
                 <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-gold">
                   At a glance
                 </p>
-                <div className="text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
+                <div className="min-w-0 [overflow-wrap:anywhere]">
                   {renderHtml(blog.excerpt)}
                 </div>
               </section>
@@ -389,7 +419,7 @@ export default function BlogDetails() {
                   blog.excerpt ? "mt-6" : ""
                 }`}
               >
-                <div className="text-base leading-8 text-slate-700 sm:text-[17px] sm:leading-9">
+                <div className="min-w-0 text-base leading-8 text-slate-700 [overflow-wrap:anywhere] sm:text-[17px] sm:leading-9">
                   {renderHtml(blog.content)}
                 </div>
               </section>

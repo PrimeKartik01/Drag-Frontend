@@ -75,10 +75,9 @@ function Blogs() {
     <main className="mx-auto min-h-screen w-full max-w-[1522px] bg-[#FFFDF9]">
       <Header />
 
-      <section className="relative flex min-h-[400px] items-center justify-center overflow-hidden bg-slate-950 px-5 pt-20 text-center text-white md:min-h-[500px]">
+      <section className="relative flex min-h-[250px] items-center justify-center overflow-hidden bg-slate-950 px-5 pt-20 text-center text-white md:min-h-[300px]">
         <img
           src={
-            response?.data[0]?.featured_image ||
             "/img/projects/projects_banner.webp"
           }
           alt=""
@@ -100,19 +99,24 @@ function Blogs() {
             <span className="h-px w-8 bg-gold-200" />
           </p>
           <h1 className="mt-5 text-4xl font-bold md:text-6xl">Our Blog</h1>
-          <p className="mx-auto mt-4 max-w-xl text-sm leading-6 text-white/75 md:text-base">
+          <p className="mx-auto mt-4 max-w-xl text-sm leading-6 text-white/75 text-xs md:text-base">
             Stories, ideas, and insights on finding a place to call home.
           </p>
         </div>
       </section>
 
-      <section className="px-4 py-12 md:px-8 md:py-16">
-        <div className="mx-auto max-w-6xl">
+      <section className=" p-8 md:p-12">
+        <div className="max-w-7xl">
           <div className="mb-8">
             <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-gold">
               Latest stories <span className="h-[2px] w-8 bg-gold" />
             </p>
-            <h2 className="mt-2 text-2xl font-bold text-slate-900 md:text-3xl">
+            <h2 className="mt-2 text-
+            
+            
+            
+            
+            xl font-bold text-slate-900 md:text-3xl">
               Insights for your next chapter
             </h2>
           </div>
@@ -164,8 +168,8 @@ function Blogs() {
                       to={`/blogs/${blog.slug}`}
                       className="group block overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
                     >
-                      <article className="flex h-full flex-col">
-                        <div className="aspect-[16/10] overflow-hidden bg-slate-100">
+                      <article className="flex flex-col">
+                        <div className="aspect-[16/7] overflow-hidden bg-slate-100">
                           {blog.featured_image ? (
                             <img
                               src={blog.featured_image}
@@ -195,15 +199,15 @@ function Blogs() {
                               </span>
                             )}
                           </div>
-                          <h3 className="mt-4 text-xl font-semibold leading-snug text-slate-900">
+                          <h3 className="mt-4  font-semibold leading-snug text-slate-900">
                             {blog.title}
                           </h3>
                           {excerpt && (
-                            <p className="mt-3 line-clamp-3 text-sm leading-6 text-slate-600">
+                            <p className="mt-3 line-clamp-1 text-xs leading-6 text-slate-600">
                               {excerpt}
                             </p>
                           )}
-                          <span className="mt-auto inline-flex w-fit items-center gap-2 rounded-lg bg-gold px-4 py-2 text-sm font-semibold text-white transition group-hover:bg-gold-100">
+                          <span className="mt-3 inline-flex w-fit items-center gap-2 rounded-lg bg-gold px-4 py-2 text-sm font-semibold text-white transition group-hover:bg-gold-100">
                             Read More <ArrowRight className="size-4" />
                           </span>
                         </div>
