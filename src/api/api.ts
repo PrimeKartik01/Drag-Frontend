@@ -3,6 +3,7 @@ import api from "./axios";
 import type { Project, ProjectsResponse } from "@/types/project";
 import type { CandidateApplication, JobPost, JobPostsResponse } from "@/types/job";
 import type { Blog, BlogPageResponse } from "@/types/blog";
+import type { Testimonial, TestimonialsResponse } from "@/types/testimonial";
 
 export const getProjects = async (): Promise<ProjectsResponse> => {
   const response = await api.get<ProjectsResponse>("/projects");
@@ -14,6 +15,18 @@ export const getBlogs = async (page = 1): Promise<BlogPageResponse> => {
     params: { page },
   });
   return response.data;
+};
+
+export const getTestimonials = async (): Promise<Testimonial[]> => {
+  const response = await api.get<TestimonialsResponse | Testimonial[]>(
+    "/testimonials",
+  );
+  const payload = response.data;
+  const testimonials = Array.isArray(payload) ? payload : payload.data;
+
+  return testimonials
+    .filter((testimonial) => testimonial.status !== false)
+    .sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0));
 };
 
 export const getBlog = async (slug: string): Promise<Blog> => {
