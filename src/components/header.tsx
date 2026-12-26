@@ -16,6 +16,7 @@ import { contactPageData } from "@/data/contact";
 import mobilelogo from "@/assets/img/mobilelogo.svg";
 import ProjectsMegaMenu from "./projects-mega-menu";
 import EnquiryModal from "./enquiry/components/enquiry-modal";
+import { useEnquiryPopup } from "./enquiry/hooks/use-enquiry-popup";
 import { Button } from "../../@/components/ui/button";
 import {
   Sheet,
@@ -27,8 +28,13 @@ import {
 
 function Header() {
   const [scrolled, setScrolled] = useState(false);
-  const [enquiryOpen, setEnquiryOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const {
+    isOpen: enquiryOpen,
+    openPopup,
+    closePopup,
+    markAsSubmitted,
+  } = useEnquiryPopup();
   const { pathname } = useLocation();
 
   useEffect(() => {
@@ -102,7 +108,7 @@ function Header() {
         </nav>
 
         <Button
-          onClick={() => setEnquiryOpen(true)}
+          onClick={openPopup}
           className="rounded-xl bg-gold text-white hover:bg-gold-100 hidden md:block"
         >
           Enquire Now
@@ -196,7 +202,7 @@ function Header() {
                 <Button
                   onClick={() => {
                     setMobileMenuOpen(false);
-                    setEnquiryOpen(true);
+                    openPopup();
                   }}
                   className="h-12 w-full rounded-xl bg-gold text-sm font-semibold text-white shadow-[0_12px_30px_-12px_rgba(182,141,55,0.9)] hover:bg-gold-100"
                 >
@@ -224,7 +230,11 @@ function Header() {
           </Sheet>
         </div>
       </div>
-      <EnquiryModal open={enquiryOpen} onClose={() => setEnquiryOpen(false)} />
+      <EnquiryModal
+        open={enquiryOpen}
+        onClose={closePopup}
+        onSuccess={markAsSubmitted}
+      />
     </header>
   );
 }
