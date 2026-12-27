@@ -41,7 +41,11 @@ function renderHtmlNode(node: Node, key: string): ReactNode {
 
   switch (tag) {
     case "p":
-      return <p key={key} className="my-4">{children}</p>;
+      return (
+        <p key={key} className="my-4">
+          {children}
+        </p>
+      );
     case "br":
       return <br key={key} />;
     case "strong":
@@ -89,11 +93,23 @@ function renderHtmlNode(node: Node, key: string): ReactNode {
         </h6>
       );
     case "ul":
-      return <ul key={key} className="my-4 list-disc space-y-2 pl-6">{children}</ul>;
+      return (
+        <ul key={key} className="my-4 list-disc space-y-2 pl-6">
+          {children}
+        </ul>
+      );
     case "ol":
-      return <ol key={key} className="my-4 list-decimal space-y-2 pl-6">{children}</ol>;
+      return (
+        <ol key={key} className="my-4 list-decimal space-y-2 pl-6">
+          {children}
+        </ol>
+      );
     case "li":
-      return <li key={key} className="pl-1">{children}</li>;
+      return (
+        <li key={key} className="pl-1">
+          {children}
+        </li>
+      );
     case "table":
       return (
         <div
@@ -107,7 +123,10 @@ function renderHtmlNode(node: Node, key: string): ReactNode {
       );
     case "caption":
       return (
-        <caption key={key} className="px-4 py-3 text-left font-semibold text-slate-800">
+        <caption
+          key={key}
+          className="px-4 py-3 text-left font-semibold text-slate-800"
+        >
           {children}
         </caption>
       );
@@ -118,7 +137,11 @@ function renderHtmlNode(node: Node, key: string): ReactNode {
         </thead>
       );
     case "tbody":
-      return <tbody key={key} className="divide-y divide-slate-200">{children}</tbody>;
+      return (
+        <tbody key={key} className="divide-y divide-slate-200">
+          {children}
+        </tbody>
+      );
     case "tfoot":
       return (
         <tfoot key={key} className="bg-slate-50 font-medium text-slate-800">
@@ -126,13 +149,14 @@ function renderHtmlNode(node: Node, key: string): ReactNode {
         </tfoot>
       );
     case "tr":
-      return <tr key={key} className="even:bg-slate-50">{children}</tr>;
+      return (
+        <tr key={key} className="even:bg-slate-50">
+          {children}
+        </tr>
+      );
     case "th":
       return (
-        <th
-          key={key}
-          className="border border-slate-200 px-4 font-bold"
-        >
+        <th key={key} className="border border-slate-200 px-4 font-bold">
           {children}
         </th>
       );
@@ -300,15 +324,11 @@ export default function BlogDetails() {
     };
   }, [slug]);
 
-  const currentData =
-    slug && loadedData?.slug === slug ? loadedData : null;
+  const currentData = slug && loadedData?.slug === slug ? loadedData : null;
   const loading = Boolean(slug) && !currentData;
   const blog = currentData?.blog ?? null;
-  const error = slug
-    ? currentData?.error ?? ""
-    : "Blog not found.";
-  const recentBlogs =
-    slug && recentData?.slug === slug ? recentData.blogs : [];
+  const error = slug ? (currentData?.error ?? "") : "Blog not found.";
+  const recentBlogs = slug && recentData?.slug === slug ? recentData.blogs : [];
 
   if (loading) return <BlogDetailsLoading />;
 
@@ -347,10 +367,7 @@ export default function BlogDetails() {
           fetchPriority="high"
           className="absolute inset-0 size-full object-cover"
         />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-slate-950/60"
-        />
+        <div aria-hidden="true" className="absolute inset-0 bg-slate-950/60" />
         <div className="absolute inset-x-0 bottom-5 z-10 mx-auto max-w-7xl px-4 sm:px-6">
           <Link
             to="/blogs"
@@ -372,12 +389,14 @@ export default function BlogDetails() {
                     srcSet={blog.mobile_image}
                   />
                 )}
-                <img
-                  src={blog.featured_image ?? blog.mobile_image ?? ""}
-                  alt=""
-                  fetchPriority="high"
-                  className="mb-8 h-[15rem] w-full rounded-2xl object-cover "
-                />
+                {blog.featured_image && (
+                  <img
+                    src={blog.featured_image}
+                    alt=""
+                    fetchPriority="high"
+                    className="mb-8 h-[25rem] md:h-auto w-full rounded-2xl object-cover"
+                  />
+                )}
               </picture>
             )}
 
@@ -451,7 +470,10 @@ export default function BlogDetails() {
                   );
 
                   return (
-                    <li key={recentBlog.id} className="py-4 first:pt-5 last:pb-5">
+                    <li
+                      key={recentBlog.id}
+                      className="py-4 first:pt-5 last:pb-5"
+                    >
                       <Link
                         to={`/blogs/${recentBlog.slug}`}
                         className="group flex gap-3"
