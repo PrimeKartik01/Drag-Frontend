@@ -339,7 +339,7 @@ export default function BlogDetails() {
       <Header />
       <section
         aria-label="Blog banner"
-        className="relative min-h-[250px] overflow-hidden bg-slate-950 pt-20 md:min-h-[300px]"
+        className="relative min-h-[200px] overflow-hidden bg-slate-950 pt-20"
       >
         <img
           src="/img/projects/projects_banner.webp"
@@ -364,13 +364,21 @@ export default function BlogDetails() {
       <article className="mx-auto max-w-7xl px-4 pb-16 pt-7 sm:px-6 sm:pt-9">
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-12">
           <div className="min-w-0">
-            {blog.featured_image && (
-              <img
-                src={blog.featured_image}
-                alt=""
-                fetchPriority="high"
-                className="mb-8 aspect-[16/8] w-full rounded-2xl object-cover object-center"
-              />
+            {(blog.featured_image || blog.mobile_image) && (
+              <picture>
+                {blog.mobile_image && (
+                  <source
+                    media="(max-width: 639px)"
+                    srcSet={blog.mobile_image}
+                  />
+                )}
+                <img
+                  src={blog.featured_image ?? blog.mobile_image ?? ""}
+                  alt=""
+                  fetchPriority="high"
+                  className="mb-8 h-[15rem] w-full rounded-2xl object-cover "
+                />
+              </picture>
             )}
 
             <header className="mb-8">

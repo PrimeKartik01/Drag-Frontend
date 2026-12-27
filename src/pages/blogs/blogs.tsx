@@ -169,7 +169,7 @@ function Blogs() {
                       className="group block overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
                     >
                       <article className="flex flex-col">
-                        <div className="aspect-[16/7] overflow-hidden bg-slate-100">
+                        <div className=" overflow-hidden bg-slate-100">
                           {blog.featured_image ? (
                             <img
                               src={blog.featured_image}

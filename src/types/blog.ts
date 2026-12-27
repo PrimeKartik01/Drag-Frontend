@@ -6,6 +6,7 @@ export interface Blog {
   excerpt: string;
   content: string;
   featured_image: string | null;
+  mobile_image: string | null;
   published_at: string | null;
   meta_title: string | null;
   meta_description: string | null;
