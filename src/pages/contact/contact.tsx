@@ -14,7 +14,7 @@ export default function Contact() {
     <main className="min-h-screen bg-[#FFFDF9]">
       <Header />
 
-      <section className="relative flex min-h-[420px] items-end overflow-hidden bg-slate-950 px-5 pb-14 pt-32 md:min-h-[480px] md:px-8 md:pb-20">
+      <section className="relative flex min-h-[320px] items-end overflow-hidden bg-slate-950 px-5 pb-14 pt-32 md:min-h-[480px] md:px-8 md:pb-20">
         <img
           src={contactPageData.hero.image}
           alt=""
@@ -33,7 +33,7 @@ export default function Contact() {
               {contactPageData.hero.titleHighlight}
             </span>
           </h1>
-          <p className="mt-5 max-w-2xl text-sm leading-7 text-slate-200 md:text-base">
+          <p className="mt-5 max-w-2xl text-sm leading-7 text-slate-200 hidden md:block md:text-base">
             {contactPageData.hero.description}
           </p>
           <button
@@ -59,7 +59,7 @@ export default function Contact() {
           </p>
         </div>
 
-        <div className="mb-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mb-12 md:mb-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {contactPageData.getInTouch.cards.map((card) => {
             const Icon =
               card.type === "phone"
@@ -71,17 +71,19 @@ export default function Contact() {
                     : Clock3;
             const content = (
               <>
-                <span className="flex size-12 items-center justify-center rounded-full bg-[#F7F0DE] text-gold">
-                  <Icon size={21} aria-hidden="true" />
-                </span>
-                <h3 className="mt-5 text-lg font-bold text-slate-900">
-                  {card.title}
-                </h3>
-                <p className="mt-2 text-sm leading-6 text-slate-500">
+                <div className="max-md:flex items-center gap-4">
+                  <span className="flex size-8 md:size-12 items-center justify-center rounded-full bg-[#F7F0DE] text-gold">
+                    <Icon className="size-4 md:size-[21px] shrink-0" aria-hidden="true" />
+                  </span>
+                  <h3 className=" text-lg font-bold text-slate-900 hidden md:block md:mt-2">
+                    {card.title}
+                  </h3>
+                  <p className="md:mt-2 font-semibold text-slate-900 ">
+                    {card.value}
+                  </p>
+                </div>
+                <p className=" text-sm leading-6 text-slate-500 hidden md:block">
                   {card.description}
-                </p>
-                <p className="mt-4 font-semibold text-slate-900">
-                  {card.value}
                 </p>
               </>
             );
@@ -90,14 +92,14 @@ export default function Contact() {
               <a
                 key={card.title}
                 href={card.href}
-                className="rounded-2xl border border-slate-200 bg-white p-6 text-left transition duration-300 hover:-translate-y-1 hover:border-gold/50 hover:shadow-[0_18px_45px_-25px_rgba(15,23,42,0.45)]"
+                className="rounded-2xl border border-slate-200 bg-white p-3 md:p-6 text-left transition duration-300 hover:-translate-y-1 hover:border-gold/50 hover:shadow-[0_18px_45px_-25px_rgba(15,23,42,0.45)]"
               >
                 {content}
               </a>
             ) : (
               <article
                 key={card.title}
-                className="rounded-2xl border border-slate-200 bg-white p-6"
+                className="rounded-2xl border border-slate-200 bg-white p-3 md:p-6"
               >
                 {content}
               </article>
