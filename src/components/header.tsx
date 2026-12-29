@@ -197,7 +197,7 @@ function Header() {
 
               <div
                 style={{ transitionDelay: `${120 + navLinks.length * 60}ms` }}
-                className="relative space-y-4 border-t border-white/10 px-6 py-6 transition-[opacity,translate] duration-500 ease-out group-data-starting-style:translate-y-4 group-data-starting-style:opacity-0"
+                className="relative space-y-4 border-t border-white/10 p-3 transition-[opacity,translate] duration-500 ease-out group-data-starting-style:translate-y-4 group-data-starting-style:opacity-0"
               >
                 <Button
                   onClick={() => {

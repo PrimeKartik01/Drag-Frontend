@@ -31,8 +31,8 @@ export const contactPageData = {
       {
         title: "Call Us",
         description: "Speak directly with our property advisors.",
-        value: "+91 92360 79765",
-        href: "tel:+919236079765",
+        value: "+91 96969 65796",
+        href: "tel:+919696965796",
         type: "phone",
       },
       {
@@ -89,8 +89,8 @@ export const contactPageData = {
       name: "Gurgaon Office",
       address:
         "SS Prime Infra Pvt Ltd, Ground Floor, Block-D, Pioneer Urban Square, Office No. 006, Sector 62, Gurugram, Haryana 122098",
-      phone: "+91 92360 79765",
-      phoneHref: "tel:+919236079765",
+      phone: "+91 96969 65796",
+      phoneHref: "tel:+919696965796",
       hours: "9 AM - 7 PM (Daily)",
       directions:
         "https://www.google.com/maps/search/?api=1&query=SS+Prime+Infra+Gurgaon",
@@ -100,8 +100,8 @@ export const contactPageData = {
       name: "Pune Office",
       address:
         "Office No. 410, ICON Towers, Survey Number 83/1, Near Kasturi Chowk, Wakad, Pune, Maharashtra 411057",
-      phone: "+91 92360 79765",
-      phoneHref: "tel:+919236079765",
+      phone: "+91 98989 81498",
+      phoneHref: "tel:+919898981498",
       hours: "9 AM - 7 PM (Daily)",
       directions:
         "https://www.google.com/maps/search/?api=1&query=SS+Prime+Infra+Pune",

@@ -39,7 +39,6 @@ export const useEnquiryPopup = () => {
   const markAsSubmitted = () => {
     localStorage.setItem(SUBMITTED_KEY, "true");
     setIsSubmitted(true);
-    setIsOpen(false);
   };
 
   return {

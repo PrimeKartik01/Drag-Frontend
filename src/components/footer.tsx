@@ -195,7 +195,7 @@ export default function Footer() {
               </div>
 
               <a
-                href="tel:+919236079765"
+                href="tel:+919696965796"
                 className="flex items-center gap-3 transition hover:text-amber-500"
               >
                 <Phone
@@ -203,7 +203,19 @@ export default function Footer() {
                   className="shrink-0 text-[#B68D37]"
                   aria-hidden="true"
                 />
-                +91 92360 79765
+                +91 96969 65796 : Gurgaon
+              </a>
+
+              <a
+                href="tel:+919898981498"
+                className="flex items-center gap-3 transition hover:text-amber-500"
+              >
+                <Phone
+                  size={16}
+                  className="shrink-0 text-[#B68D37]"
+                  aria-hidden="true"
+                />
+                +91 98989 81498 : Pune
               </a>
 
               <a

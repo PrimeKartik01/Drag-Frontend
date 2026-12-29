@@ -595,10 +595,10 @@ export default function EnquiryModal({
                 <Phone className="size-3.5 text-gold" aria-hidden />
                 Prefer to talk?{" "}
                 <a
-                  href="tel:+919236079765"
+                  href="tel:+919696965796"
                   className="font-semibold text-slate-900 hover:text-gold"
                 >
-                  +91 92360 79765
+                  +91 96969 65796
                 </a>
               </p>
             </form>
