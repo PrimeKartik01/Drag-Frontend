@@ -67,9 +67,7 @@ export default function Footer() {
               Gurgaon RERA: RC/HARERA/GGM/3022/2617/2024/735
             </p>
             <p className="mt-3 leading-7">
-              Helping you find premium residential properties across Pune &
-              Gurgaon. Discover luxury apartments, investment opportunities and
-              dream homes from India&apos;s leading developers.
+              Buy your next property with clear, honest advice. SS Prime Infra helps you compare homes and commercial projects in Gurgaon and Pune. Enquire today.
             </p>
 
             <div className="mt-7 flex flex-wrap gap-4">
